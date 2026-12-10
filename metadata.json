@@ -1,0 +1,6 @@
+{
+  "name": "RajPropertyBox",
+  "description": "Smart online property calculators and real estate tools for buyers, sellers, homeowners, landlords and property investors. Part of the RajToolBox Network by Raj Singh Sengar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

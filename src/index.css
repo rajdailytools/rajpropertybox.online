@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-emerald-brand: #064E3B;
+  --color-emerald-brand-hover: #053E2F;
+  --color-gold-brand: #C5A059;
+  --color-gold-brand-soft: #D9BA7C;
+  --color-sage-brand: #84A98C;
+  --color-canvas-light: #F7F8F5;
+  --color-canvas-dark: #101F1A;
+  --color-surface-dark: #162B24;
+  --color-ink-main: #172D25;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.rpb-hero-gradient-text {
+  background: linear-gradient(100deg, #064E3B 0%, #0D6E52 52%, #B58E43 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .rpb-hero-gradient-text {
+  background: linear-gradient(100deg, #84A98C 0%, #D4B26E 60%, #E7CA8B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
