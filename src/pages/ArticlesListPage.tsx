@@ -5,6 +5,7 @@ import { ARTICLE_CATEGORIES, PROPERTY_ARTICLES } from '../data/articlesData';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEOHead } from '../components/SEOHead';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraUnits';
 
 export function ArticlesListPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -129,6 +130,9 @@ export function ArticlesListPage() {
             </article>
           ))}
         </div>
+
+        {/* Adsterra Native Banner below Property Guides Library */}
+        <AdsterraNativeBanner className="mt-12" />
       </div>
     </>
   );

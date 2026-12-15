@@ -17,6 +17,7 @@ import { ToolIcon } from '../components/ToolIcon';
 import { FaqAccordion, type FaqItem } from '../components/FaqAccordion';
 import { SEOHead } from '../components/SEOHead';
 import { useBookmarks } from '../hooks/useBookmarks';
+import { AdsterraBanner320x50, AdsterraNativeBanner } from '../components/ads/AdsterraUnits';
 
 const HOMEPAGE_FAQS: FaqItem[] = [
   {
@@ -300,6 +301,9 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Mobile-only 320x50 Banner cleanly between homepage sections */}
+      <AdsterraBanner320x50 className="pb-8 px-4 md:hidden" />
 
       {/* =========================================================
           3. POPULAR TOOLS WITH INTERACTIVE CATEGORY FILTER
@@ -673,6 +677,9 @@ export function HomePage() {
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
+
+          {/* Adsterra Native Banner below Property Guides Showcase */}
+          <AdsterraNativeBanner className="mt-10" />
         </div>
       </section>
 

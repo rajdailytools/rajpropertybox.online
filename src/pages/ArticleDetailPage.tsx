@@ -8,6 +8,12 @@ import { ToolCard } from '../components/ToolCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SEOHead } from '../components/SEOHead';
 import { useBookmarks } from '../hooks/useBookmarks';
+import {
+  AdsterraBanner160x600,
+  AdsterraBanner300x250,
+  AdsterraBanner320x50,
+  AdsterraNativeBanner,
+} from '../components/ads/AdsterraUnits';
 import { NotFoundPage } from './NotFoundPage';
 
 export function ArticleDetailPage() {
@@ -84,114 +90,129 @@ export function ArticleDetailPage() {
         jsonLd={jsonLd}
       />
 
-      <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <Breadcrumbs
-          items={[
-            { label: 'Home', to: '/' },
-            { label: 'Property Guides', to: '/guides' },
-            { label: article.title },
-          ]}
-        />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="flex flex-col xl:flex-row xl:items-start gap-10">
+          <article className="flex-1 min-w-0 max-w-5xl">
+            <Breadcrumbs
+              items={[
+                { label: 'Home', to: '/' },
+                { label: 'Property Guides', to: '/guides' },
+                { label: article.title },
+              ]}
+            />
 
-        {/* Article Header */}
-        <header className="mb-8 pb-6 border-b border-[#172D25]/10 dark:border-[#84A98C]/15">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#526B61] dark:text-[#9BB3A9] mb-3">
-            <span className="text-[#064E3B] dark:text-[#C5A059] font-bold">{article.category}</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>{article.readTime}</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>By {SITE_CONFIG.owner}</span>
-            <span aria-hidden="true">&middot;</span>
-            <time dateTime={article.publishedDate}>{article.publishedDate}</time>
-          </div>
+            {/* Article Header */}
+            <header className="mb-8 pb-6 border-b border-[#172D25]/10 dark:border-[#84A98C]/15">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#526B61] dark:text-[#9BB3A9] mb-3">
+                <span className="text-[#064E3B] dark:text-[#C5A059] font-bold">{article.category}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>{article.readTime}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>By {SITE_CONFIG.owner}</span>
+                <span aria-hidden="true">&middot;</span>
+                <time dateTime={article.publishedDate}>{article.publishedDate}</time>
+              </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172D25] dark:text-[#F3F7F4] leading-tight mb-4">
-            {article.title}
-          </h1>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172D25] dark:text-[#F3F7F4] leading-tight mb-4">
+                {article.title}
+              </h1>
 
-          <p className="text-base sm:text-lg leading-relaxed text-[#455E54] dark:text-[#B9CCC4]">
-            {article.intro}
-          </p>
-        </header>
+              <p className="text-base sm:text-lg leading-relaxed text-[#455E54] dark:text-[#B9CCC4]">
+                {article.intro}
+              </p>
+            </header>
 
-        {/* Main Article Body */}
-        <div className="rounded-2xl bg-white dark:bg-[#162B24] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-6 sm:p-9 space-y-8 mb-10">
-          {article.sections.map((section) => (
-            <section key={section.heading} className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#172D25] dark:text-[#F3F7F4]">
-                {section.heading}
-              </h2>
+            {/* Mobile-only 320x50 Banner below article header */}
+            <AdsterraBanner320x50 key={`${article.slug}-m320`} className="mb-6 md:hidden" />
 
-              {section.paragraphs.map((p) => (
-                <p
-                  key={p}
-                  className="text-[15px] sm:text-base leading-relaxed text-[#3C564C] dark:text-[#C3D4CD]"
-                >
-                  {p}
-                </p>
+            {/* Main Article Body with Mid-Content 300x250 Banner */}
+            <div className="rounded-2xl bg-white dark:bg-[#162B24] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-6 sm:p-9 space-y-8 mb-10">
+              {article.sections.map((section, idx) => (
+                <div key={section.heading} className="space-y-8">
+                  <section className="space-y-4">
+                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#172D25] dark:text-[#F3F7F4]">
+                      {section.heading}
+                    </h2>
+
+                    {section.paragraphs.map((p) => (
+                      <p
+                        key={p}
+                        className="text-[15px] sm:text-base leading-relaxed text-[#3C564C] dark:text-[#C3D4CD]"
+                      >
+                        {p}
+                      </p>
+                    ))}
+
+                    {section.subsections && (
+                      <div className="space-y-4 pt-1">
+                        {section.subsections.map((sub) => (
+                          <div
+                            key={sub.subheading}
+                            className="rounded-xl bg-[#F7F8F5] dark:bg-[#101F1A] border border-[#172D25]/8 dark:border-[#84A98C]/15 p-4 sm:p-5"
+                          >
+                            <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] mb-1.5">
+                              {sub.subheading}
+                            </h3>
+                            <p className="text-sm sm:text-[15px] leading-relaxed text-[#455E54] dark:text-[#B9CCC4]">
+                              {sub.body}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {section.formula && (
+                      <div className="rounded-xl bg-[#064E3B]/[0.05] dark:bg-[#0B3C2E]/45 border border-[#064E3B]/15 dark:border-[#C5A059]/25 p-4 sm:p-5">
+                        <div className="flex items-center gap-2 text-xs font-extrabold tracking-wider uppercase text-[#064E3B] dark:text-[#C5A059] mb-2">
+                          <Calculator className="w-4 h-4" aria-hidden="true" />
+                          <span>{section.formula.label}</span>
+                        </div>
+                        <p className="font-numeric text-xs sm:text-sm font-semibold text-[#172D25] dark:text-[#F3F7F4] leading-relaxed">
+                          {section.formula.expression}
+                        </p>
+                      </div>
+                    )}
+
+                    {section.example && (
+                      <div className="rounded-xl bg-[#F7F8F5] dark:bg-[#101F1A] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-4 sm:p-5">
+                        <h3 className="text-sm font-bold text-[#064E3B] dark:text-[#D9BA7C] mb-1.5">
+                          Practical Example: {section.example.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-[#3C564C] dark:text-[#C3D4CD]">
+                          {section.example.detail}
+                        </p>
+                      </div>
+                    )}
+                  </section>
+
+                  {/* In-Content 300x250 Banner after first article section */}
+                  {idx === 0 && (
+                    <AdsterraBanner300x250 key={`${article.slug}-b300`} className="py-2" />
+                  )}
+                </div>
               ))}
 
-              {section.subsections && (
-                <div className="space-y-4 pt-1">
-                  {section.subsections.map((sub) => (
-                    <div
-                      key={sub.subheading}
-                      className="rounded-xl bg-[#F7F8F5] dark:bg-[#101F1A] border border-[#172D25]/8 dark:border-[#84A98C]/15 p-4 sm:p-5"
-                    >
-                      <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] mb-1.5">
-                        {sub.subheading}
-                      </h3>
-                      <p className="text-sm sm:text-[15px] leading-relaxed text-[#455E54] dark:text-[#B9CCC4]">
-                        {sub.body}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {section.formula && (
-                <div className="rounded-xl bg-[#064E3B]/[0.05] dark:bg-[#0B3C2E]/45 border border-[#064E3B]/15 dark:border-[#C5A059]/25 p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-xs font-extrabold tracking-wider uppercase text-[#064E3B] dark:text-[#C5A059] mb-2">
-                    <Calculator className="w-4 h-4" aria-hidden="true" />
-                    <span>{section.formula.label}</span>
-                  </div>
-                  <p className="font-numeric text-xs sm:text-sm font-semibold text-[#172D25] dark:text-[#F3F7F4] leading-relaxed">
-                    {section.formula.expression}
+              {article.legalNote && (
+                <div className="rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-300/60 dark:border-amber-700/40 p-4 sm:p-5 flex items-start gap-3">
+                  <AlertCircle
+                    className="w-5 h-5 text-amber-800 dark:text-amber-300 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <p className="text-xs sm:text-sm leading-relaxed text-amber-950 dark:text-amber-200">
+                    <strong className="font-bold">State &amp; Regulatory Notice: </strong>
+                    {article.legalNote}
                   </p>
                 </div>
               )}
-
-              {section.example && (
-                <div className="rounded-xl bg-[#F7F8F5] dark:bg-[#101F1A] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-4 sm:p-5">
-                  <h3 className="text-sm font-bold text-[#064E3B] dark:text-[#D9BA7C] mb-1.5">
-                    Practical Example: {section.example.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#3C564C] dark:text-[#C3D4CD]">
-                    {section.example.detail}
-                  </p>
-                </div>
-              )}
-            </section>
-          ))}
-
-          {article.legalNote && (
-            <div className="rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-300/60 dark:border-amber-700/40 p-4 sm:p-5 flex items-start gap-3">
-              <AlertCircle
-                className="w-5 h-5 text-amber-800 dark:text-amber-300 shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <p className="text-xs sm:text-sm leading-relaxed text-amber-950 dark:text-amber-200">
-                <strong className="font-bold">State &amp; Regulatory Notice: </strong>
-                {article.legalNote}
-              </p>
             </div>
-          )}
-        </div>
 
-        {/* Article FAQs */}
-        <section className="mb-12">
-          <FaqAccordion items={article.faqs} title="Frequently Asked Questions" />
-        </section>
+            {/* Adsterra Native Banner cleanly below main article content */}
+            <AdsterraNativeBanner key={article.slug} className="mb-10" />
+
+            {/* Article FAQs */}
+            <section className="mb-12">
+              <FaqAccordion items={article.faqs} title="Frequently Asked Questions" />
+            </section>
 
         {/* Related Calculators */}
         {relatedTools.length > 0 && (
@@ -249,7 +270,19 @@ export function ArticleDetailPage() {
             </div>
           </section>
         )}
-      </article>
+          </article>
+
+          {/* Dedicated Tall Desktop Sidebar (160x600 Banner — xl >= 1280px only) */}
+          <aside
+            aria-label="Sidebar advertisement"
+            className="hidden xl:block w-[180px] shrink-0 pt-10"
+          >
+            <div className="sticky top-24">
+              <AdsterraBanner160x600 key={`${article.slug}-s160x600`} />
+            </div>
+          </aside>
+        </div>
+      </div>
     </>
   );
 }

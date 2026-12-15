@@ -7,6 +7,7 @@ import { ToolCard } from '../components/ToolCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEOHead } from '../components/SEOHead';
 import { useBookmarks } from '../hooks/useBookmarks';
+import { AdsterraBanner160x300 } from '../components/ads/AdsterraUnits';
 import { NotFoundPage } from './NotFoundPage';
 
 export function AllToolsPage() {
@@ -153,17 +154,29 @@ export function AllToolsPage() {
           ))}
         </div>
 
-        {/* Results Grid */}
+        {/* Results Grid + Desktop-only 160x300 Sidebar */}
         {filteredTools.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTools.map((tool) => (
-              <ToolCard
-                key={tool.slug}
-                tool={tool}
-                bookmarked={isBookmarked(tool.slug)}
-                onToggleBookmark={toggleBookmark}
-              />
-            ))}
+          <div className="flex flex-col xl:flex-row xl:items-start gap-8">
+            <div className="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredTools.map((tool) => (
+                <ToolCard
+                  key={tool.slug}
+                  tool={tool}
+                  bookmarked={isBookmarked(tool.slug)}
+                  onToggleBookmark={toggleBookmark}
+                />
+              ))}
+            </div>
+            {filteredTools.length >= 3 && (
+              <aside
+                aria-label="Sidebar advertisement"
+                className="hidden xl:block w-[180px] shrink-0"
+              >
+                <div className="sticky top-24">
+                  <AdsterraBanner160x300 />
+                </div>
+              </aside>
+            )}
           </div>
         ) : (
           <div className="rounded-2xl bg-white dark:bg-[#162B24] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-10 text-center space-y-3">
