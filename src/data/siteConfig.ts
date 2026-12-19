@@ -8,15 +8,16 @@ export const SITE_CONFIG = {
   network: 'RajToolBox Network',
   networkUrl: 'https://rajtoolbox.com',
   email: 'contact@rajpropertybox.online',
-  tagline: 'Calculate Smart. Invest Confidently. Build Better.',
+  tagline: 'Calculate Property. Plan Investments. Make Smarter Decisions.',
   description:
-    'Smart online property calculators and real estate tools for buyers, sellers, homeowners, landlords and property investors.',
-  heroKicker: 'CLIENT-SIDE REAL ESTATE UTILITIES',
-  heroHeadingPrimary: 'Smart Online Real Estate',
-  heroHeadingAccent: '& Property Calculators',
+    'Free international online property, real estate, and housing calculators for buyers, homeowners, landlords, builders, and investors across 10 countries.',
+  heroKicker: 'INTERNATIONAL REAL ESTATE & PROPERTY TOOLS',
+  heroHeadingPrimary: 'Free Online Property',
+  heroHeadingAccent: '& Real Estate Calculators',
   heroSubtitle:
-    'Calculate property value, home loan EMI, land area, construction costs, rental returns and real estate expenses with powerful online tools. All running privately in your browser.',
+    '36 fast, transparent, browser-based calculators for property valuation, home loans, mortgages, rental income, land measurement, construction costs, and investment analysis across 10 countries.',
   images: {
+    heroEstate: '/src/assets/images/hero_estate_blue_gold_1797670183682.jpg',
     heroVilla: '/src/assets/images/hero_luxury_villa_1796882307573.jpg',
     constructionPlan: '/src/assets/images/property_construction_plan_1796882434479.jpg',
     apartmentExterior: '/src/assets/images/modern_apartment_exterior_1796882307606.jpg',
@@ -35,67 +36,43 @@ export interface ToolCategory {
 export const TOOL_CATEGORIES: ToolCategory[] = [
   {
     id: 'property-valuation',
-    name: 'Property Valuation Tools',
+    name: 'Property Price & Valuation Tools',
     shortLabel: 'VALUATION',
     description:
-      'Estimate total property price, price per square foot, and transaction add-ons before making an offer.',
+      'Estimate property value, unit price per sq ft or sq m, appreciation, depreciation, resale value, side-by-side comparison, and ROI.',
     iconName: 'Building2',
   },
   {
     id: 'home-loans',
-    name: 'Home Loan Calculators',
-    shortLabel: 'HOME LOANS',
+    name: 'Home Loan & Mortgage Tools',
+    shortLabel: 'MORTGAGE & LOANS',
     description:
-      'Compute monthly reducing-balance EMIs, interest outflow, and full year-by-year amortization schedules.',
+      'Calculate EMI, mortgage payments, eligibility, affordability, down payment, total interest, prepayment savings, and amortization schedules.',
     iconName: 'Landmark',
   },
   {
-    id: 'tax-registration',
-    name: 'Property Tax & Registration Tools',
-    shortLabel: 'TAX & DUTY',
+    id: 'rental-income',
+    name: 'Rental & Property Income Tools',
+    shortLabel: 'RENTAL & INCOME',
     description:
-      'Estimate state-configurable stamp duty, deed registration fees, brokerage charges, and municipal property tax.',
-    iconName: 'FileCheck2',
-  },
-  {
-    id: 'land-measurement',
-    name: 'Land Measurement Converters',
-    shortLabel: 'LAND & AREA',
-    description:
-      'Calculate carpet, built-up, and super built-up areas and convert Sq Ft, Sq m, Acres, Hectares, and regional Bigha.',
-    iconName: 'Ruler',
-  },
-  {
-    id: 'construction-cost',
-    name: 'Construction Cost Calculators',
-    shortLabel: 'CONSTRUCTION',
-    description:
-      'Plan house building budgets, material-to-labour ratios, stage-wise allocations, and room renovation expenses.',
-    iconName: 'HardHat',
-  },
-  {
-    id: 'rental-yield',
-    name: 'Rental Income & Yield Tools',
-    shortLabel: 'RENTAL YIELD',
-    description:
-      'Measure gross and net rental yield, vacancy-adjusted cash flow, and recurring landlord operating expenses.',
+      'Analyze gross and net rental yield, cash flow, rent vs. buy trade-offs, security deposits, vacancy loss, and management expenses.',
     iconName: 'KeyRound',
   },
   {
-    id: 'property-investment',
-    name: 'Property Investment Calculators',
-    shortLabel: 'INVESTMENT',
+    id: 'land-construction',
+    name: 'Land & Construction Tools',
+    shortLabel: 'LAND & BUILD',
     description:
-      'Evaluate long-term holding profits, total ROI, and annualized CAGR across capital appreciation and rent.',
-    iconName: 'TrendingUp',
+      'Measure land and plot areas, convert sq ft, sq m, and acres, and estimate construction, materials, paint, and flooring costs.',
+    iconName: 'Ruler',
   },
   {
-    id: 'property-comparison',
-    name: 'Property Comparison Tools',
-    shortLabel: 'COMPARISON',
+    id: 'transaction-investment',
+    name: 'Property Transaction & Investment Tools',
+    shortLabel: 'TRANSACTION & ROI',
     description:
-      'Compare multiple shortlisted flats, villas, or plots side by side on price per sq ft, maintenance, and yield.',
-    iconName: 'Scale',
+      'Model user-entered registration costs, stamp duty, leveraged real estate investments, and property break-even horizons.',
+    iconName: 'FileCheck2',
   },
 ];
 

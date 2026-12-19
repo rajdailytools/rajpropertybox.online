@@ -5,15 +5,18 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-emerald-brand: #064E3B;
-  --color-emerald-brand-hover: #053E2F;
-  --color-gold-brand: #C5A059;
-  --color-gold-brand-soft: #D9BA7C;
-  --color-sage-brand: #84A98C;
-  --color-canvas-light: #F7F8F5;
-  --color-canvas-dark: #101F1A;
-  --color-surface-dark: #162B24;
-  --color-ink-main: #172D25;
+  --color-estate-blue: #1E3A8A;
+  --color-estate-blue-hover: #172554;
+  --color-deep-navy: #172554;
+  --color-premium-gold: #D4A017;
+  --color-premium-gold-soft: #E5BC4C;
+  --color-property-green: #15803D;
+  --color-sky-accent: #60A5FA;
+  --color-canvas-light: #F5F7FC;
+  --color-canvas-dark: #0B1220;
+  --color-surface-dark: #111C31;
+  --color-surface-dark-elevated: #16233B;
+  --color-ink-main: #1E293B;
 }
 
 @layer base {
@@ -49,14 +52,14 @@
 }
 
 .rpb-hero-gradient-text {
-  background: linear-gradient(100deg, #064E3B 0%, #0D6E52 52%, #B58E43 100%);
+  background: linear-gradient(100deg, #1E3A8A 0%, #2563EB 52%, #B8860B 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .dark .rpb-hero-gradient-text {
-  background: linear-gradient(100deg, #84A98C 0%, #D4B26E 60%, #E7CA8B 100%);
+  background: linear-gradient(100deg, #60A5FA 0%, #93C5FD 50%, #D4A017 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

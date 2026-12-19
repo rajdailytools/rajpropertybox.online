@@ -1,10 +1,11 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { CountryProvider } from './context/CountryContext';
 import { HomePage } from './pages/HomePage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
-import { ArticlesListPage } from './pages/ArticlesListPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { CountryPage } from './pages/CountryPage';
 import {
   AboutPage,
   ContactPage,
@@ -13,41 +14,68 @@ import {
   TermsPage,
 } from './pages/TrustPages';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { PROPERTY_TOOLS } from './data/toolsData';
+import { LEGACY_TOOL_REDIRECTS, PROPERTY_TOOLS } from './data/toolsData';
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, hash]);
+  return null;
+}
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/tools" element={<AllToolsPage />} />
-          <Route path="/category/:categoryId" element={<AllToolsPage />} />
+    <CountryProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Layout>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/tools" element={<AllToolsPage />} />
+            <Route path="/tools/" element={<AllToolsPage />} />
 
-          {/* All 18 explicit property calculator routes */}
-          {PROPERTY_TOOLS.map((tool) => (
-            <Route
-              key={tool.slug}
-              path={`/${tool.slug}`}
-              element={<ToolDetailPage explicitSlug={tool.slug} />}
-            />
-          ))}
+            {/* 10 Individual Country Pages */}
+            <Route path="/country/:countrySlug" element={<CountryPage />} />
+            <Route path="/country/:countrySlug/" element={<CountryPage />} />
 
-          {/* 30 Real Estate SEO Guides */}
-          <Route path="/guides" element={<ArticlesListPage />} />
-          <Route path="/guides/:slug" element={<ArticleDetailPage />} />
+            {/* Exact 36 Canonical Property Tool Pages */}
+            {PROPERTY_TOOLS.map((tool) => (
+              <Route
+                key={tool.slug}
+                path={`/${tool.slug}`}
+                element={<ToolDetailPage slug={tool.slug} />}
+              />
+            ))}
 
-          {/* Trust & Branding Pages */}
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-          <Route path="/terms-and-conditions" element={<TermsPage />} />
-          <Route path="/disclaimer" element={<DisclaimerPage />} />
+            {/* Legacy slug redirects so older bookmarks never 404 */}
+            {Object.entries(LEGACY_TOOL_REDIRECTS).map(([oldSlug, newSlug]) => (
+              <Route
+                key={oldSlug}
+                path={`/${oldSlug}`}
+                element={<Navigate to={`/${newSlug}`} replace />}
+              />
+            ))}
 
-          {/* Proper 404 Route */}
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Layout>
-    </BrowserRouter>
+            {/* Trust & Legal Pages */}
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/disclaimer" element={<DisclaimerPage />} />
+
+            {/* Genuine 404 Fallback */}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Layout>
+      </BrowserRouter>
+    </CountryProvider>
   );
 }

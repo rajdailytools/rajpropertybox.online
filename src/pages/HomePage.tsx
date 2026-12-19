@@ -1,264 +1,257 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  BookOpen,
+  Calculator,
+  Globe2,
   Layers,
   Search,
   ShieldCheck,
   Smartphone,
   Zap,
 } from 'lucide-react';
-import { SITE_CONFIG, TOOL_CATEGORIES } from '../data/siteConfig';
-import { PROPERTY_TOOLS, getToolsByCategory } from '../data/toolsData';
-import { PROPERTY_ARTICLES } from '../data/articlesData';
+import { SEOHead } from '../components/SEOHead';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
-import { FaqAccordion, type FaqItem } from '../components/FaqAccordion';
-import { SEOHead } from '../components/SEOHead';
-import { useBookmarks } from '../hooks/useBookmarks';
 import { AdsterraBanner320x50, AdsterraNativeBanner } from '../components/ads/AdsterraUnits';
-
-const HOMEPAGE_FAQS: FaqItem[] = [
-  {
-    question: 'Are all 18 real estate calculators on RajPropertyBox free to use?',
-    answer:
-      'Yes. Every calculator and converter on RajPropertyBox is 100% free with no account signup, no paywalls, and no hidden usage limits.',
-  },
-  {
-    question: 'Does RajPropertyBox store my loan amount or property value inputs?',
-    answer:
-      'No. All calculations execute locally in your web browser. Your financial figures stay strictly on your device, and your bookmarked tools are stored only in your browser’s local storage.',
-  },
-  {
-    question: 'Why does the Land Area Converter require selecting a state for Bigha?',
-    answer:
-      'Traditional Indian units like Bigha and Biswa vary significantly across states and districts (for example, 27,225 sq ft in Uttar Pradesh vs. 14,400 sq ft in West Bengal vs. 12,000 sq ft in Madhya Pradesh). Requiring regional selection prevents inaccurate conversions.',
-  },
-  {
-    question: 'Are Stamp Duty and Registration Cost estimates official government quotes?',
-    answer:
-      'No. State stamp duty, registration fee ceilings, female buyer concessions, and municipal property tax rules change through official state notifications. RajPropertyBox provides transparent reference baselines plus manual rate overrides so you can enter exact local Sub-Registrar rates.',
-  },
-  {
-    question: 'Who built RajPropertyBox?',
-    answer:
-      'RajPropertyBox is founded by Raj Singh Sengar as part of the RajToolBox Network—bringing fast, privacy-focused browser utilities to homebuyers, homeowners, landlords, builders, and property investors.',
-  },
-];
+import { COUNTRIES } from '../data/countries';
+import { SITE_CONFIG, TOOL_CATEGORIES } from '../data/siteConfig';
+import { PROPERTY_TOOLS, TOOL_COUNT } from '../data/toolsData';
+import { useBookmarks } from '../hooks/useBookmarks';
 
 export function HomePage() {
+  const [heroQuery, setHeroQuery] = useState('');
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const { isBookmarked, toggleBookmark } = useBookmarks();
-  const [heroQuery, setHeroQuery] = useState('');
-  const [activeCategoryFilter, setActiveCategoryFilter] = useState<string>('all');
 
-  const featuredTools = useMemo(
-    () => PROPERTY_TOOLS.filter((tool) => tool.featured),
-    []
-  );
-
-  const popularTools = useMemo(() => {
-    if (activeCategoryFilter === 'all') {
-      return PROPERTY_TOOLS.filter((tool) => tool.popular);
-    }
-    return PROPERTY_TOOLS.filter((tool) => tool.categoryId === activeCategoryFilter);
-  }, [activeCategoryFilter]);
-
+  const popularTools = useMemo(() => PROPERTY_TOOLS.filter((t) => t.popular).slice(0, 6), []);
+  const featuredTools = useMemo(() => PROPERTY_TOOLS.filter((t) => t.featured).slice(0, 6), []);
   const recentTools = useMemo(
-    () => PROPERTY_TOOLS.filter((tool) => tool.recentlyAdded),
+    () =>
+      [...PROPERTY_TOOLS]
+        .filter((t) => t.recentlyAdded)
+        .sort((a, b) => b.addedOrder - a.addedOrder)
+        .slice(0, 6),
     []
   );
 
-  const quickSearchMatches = useMemo(() => {
+  const heroSuggestions = useMemo(() => {
     const q = heroQuery.trim().toLowerCase();
     if (!q) return [];
-    return PROPERTY_TOOLS.filter(
-      (t) =>
-        t.name.toLowerCase().includes(q) ||
-        t.shortDescription.toLowerCase().includes(q) ||
-        t.categoryShort.toLowerCase().includes(q)
-    ).slice(0, 5);
+    const terms = q.split(/\s+/).filter(Boolean);
+    return PROPERTY_TOOLS.filter((tool) => {
+      const hay = [tool.name, tool.shortDescription, tool.categoryShort, ...tool.keywords, ...tool.supportedCountries]
+        .join(' ')
+        .toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    }).slice(0, 6);
   }, [heroQuery]);
 
-  const handleHeroSearch = (e: FormEvent) => {
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onOutside);
+    return () => document.removeEventListener('mousedown', onOutside);
+  }, []);
+
+  const handleHeroSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const q = heroQuery.trim();
-    if (!q) {
-      navigate('/tools');
+    if (dropdownOpen && heroSuggestions[activeIdx]) {
+      navigate(`/${heroSuggestions[activeIdx].slug}`);
       return;
     }
-    if (quickSearchMatches.length === 1) {
-      navigate(`/${quickSearchMatches[0].slug}`);
-      return;
-    }
-    navigate(`/tools?q=${encodeURIComponent(q)}`);
+    const trimmed = heroQuery.trim();
+    navigate(trimmed ? `/tools?q=${encodeURIComponent(trimmed)}` : '/tools');
   };
 
-  const homepageJsonLd = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: SITE_CONFIG.brandName,
-      url: `${SITE_CONFIG.domain}/`,
-      description: SITE_CONFIG.description,
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: `${SITE_CONFIG.domain}/tools?q={search_term_string}`,
-        'query-input': 'required name=search_term_string',
+  const schemas = useMemo(
+    () => [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: SITE_CONFIG.brandName,
+        url: SITE_CONFIG.domain,
+        founder: { '@type': 'Person', name: SITE_CONFIG.owner },
+        parentOrganization: { '@type': 'Organization', name: SITE_CONFIG.network, url: SITE_CONFIG.networkUrl },
+        email: SITE_CONFIG.email,
       },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: HOMEPAGE_FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: SITE_CONFIG.brandName,
+        url: SITE_CONFIG.domain,
+        description: SITE_CONFIG.description,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${SITE_CONFIG.domain}/tools?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
         },
-      })),
-    },
-  ];
+      },
+    ],
+    []
+  );
 
   return (
     <>
       <SEOHead
-        title="RajPropertyBox – Smart Online Real Estate & Property Calculators"
-        description="Calculate property value, home loan EMI, land area, stamp duty, construction costs, rental yield and real estate investment returns with 18 free online calculators."
+        title={`${SITE_CONFIG.brandName} — Free Online Property & Real Estate Calculators`}
+        description="36 free international property, mortgage, home loan EMI, rental yield, land area, and construction cost calculators across 10 countries. Instant browser calculations."
         canonicalPath="/"
-        jsonLd={homepageJsonLd}
+        schemas={schemas}
       />
 
-      {/* =========================================================
-          1. HERO SECTION (RajToolBox Structure + Mandatory Real Estate Hero Image)
-         ========================================================= */}
-      <section className="relative bg-white dark:bg-[#13241E] border-b border-[#172D25]/8 dark:border-[#84A98C]/12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      {/* (2) Hero Section — Exact RajToolBox Split Architecture */}
+      <section className="relative bg-white dark:bg-[#0B1220] border-b border-[#1E293B]/8 dark:border-[#60A5FA]/12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Hero Text, Search Bar, CTAs & Trust Row (Exact RajToolBox Anatomy) */}
+            {/* Left content column */}
             <div className="lg:col-span-7 text-center lg:text-left">
-              <p className="text-xs font-extrabold tracking-[0.14em] text-[#064E3B] dark:text-[#C5A059] uppercase mb-3">
+              <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.14em] uppercase text-[#1E3A8A] dark:text-[#D4A017] mb-3">
                 {SITE_CONFIG.heroKicker}
               </p>
 
-              <h1 className="text-[2.15rem] sm:text-[2.85rem] lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.12] text-[#172D25] dark:text-[#F3F7F4] mb-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.08] text-[#172554] dark:text-[#F8FAFC] mb-5">
                 {SITE_CONFIG.heroHeadingPrimary}{' '}
-                <span className="rpb-hero-gradient-text block sm:inline">
-                  {SITE_CONFIG.heroHeadingAccent}
-                </span>
+                <span className="text-[#1E3A8A] dark:text-[#60A5FA]">{SITE_CONFIG.heroHeadingAccent}</span>
               </h1>
 
-              <p className="text-[15px] sm:text-base lg:text-[17px] leading-relaxed text-[#4F685E] dark:text-[#B1C5BC] max-w-2xl mx-auto lg:mx-0 mb-7">
+              <p className="text-base sm:text-lg leading-relaxed text-[#475569] dark:text-[#CBD5E1] max-w-2xl mx-auto lg:mx-0 mb-8">
                 {SITE_CONFIG.heroSubtitle}
               </p>
 
-              {/* Signature RajToolBox Rounded Search Bar */}
-              <div className="relative max-w-xl mx-auto lg:mx-0 mb-6">
+              {/* Pill search bar matching RajToolBox */}
+              <div ref={searchBoxRef} className="relative max-w-xl mx-auto lg:mx-0 mb-6">
                 <form
-                  onSubmit={handleHeroSearch}
-                  role="search"
-                  className="flex items-center rounded-full bg-white dark:bg-[#101F1A] border border-[#172D25]/15 dark:border-[#84A98C]/25 shadow-[0_6px_24px_rgba(6,78,59,0.08)] dark:shadow-[0_6px_24px_rgba(0,0,0,0.3)] p-1.5 pl-4 focus-within:border-[#064E3B] dark:focus-within:border-[#C5A059] transition-colors"
+                  onSubmit={handleHeroSubmit}
+                  className="flex items-center gap-2 rounded-full bg-white dark:bg-[#111C31] border border-[#1E293B]/15 dark:border-[#60A5FA]/25 p-1.5 pl-4 shadow-[0_6px_24px_rgba(30,58,138,0.08)] focus-within:border-[#1E3A8A] dark:focus-within:border-[#60A5FA] focus-within:ring-2 focus-within:ring-[#1E3A8A]/15"
                 >
-                  <Search
-                    className="w-5 h-5 text-[#064E3B] dark:text-[#C5A059] shrink-0 mr-2.5"
-                    aria-hidden="true"
-                  />
+                  <Search className="w-5 h-5 text-[#1E3A8A] dark:text-[#60A5FA] shrink-0" aria-hidden="true" />
                   <input
                     type="search"
                     value={heroQuery}
-                    onChange={(e) => setHeroQuery(e.target.value)}
-                    placeholder="Search 18+ property calculators & guides..."
+                    onFocus={() => setDropdownOpen(true)}
+                    onChange={(e) => {
+                      setHeroQuery(e.target.value);
+                      setDropdownOpen(true);
+                      setActiveIdx(0);
+                    }}
+                    onKeyDown={(e) => {
+                      if (!dropdownOpen || heroSuggestions.length === 0) return;
+                      if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        setActiveIdx((i) => (i + 1) % heroSuggestions.length);
+                      } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        setActiveIdx((i) => (i - 1 + heroSuggestions.length) % heroSuggestions.length);
+                      } else if (e.key === 'Escape') {
+                        setDropdownOpen(false);
+                      }
+                    }}
+                    placeholder={`Search ${TOOL_COUNT} free property tools...`}
                     aria-label="Search property calculators"
-                    className="w-full bg-transparent text-sm sm:text-[15px] text-[#172D25] dark:text-[#F3F7F4] placeholder:text-[#7A9188] focus:outline-none py-2 pr-2"
+                    className="w-full bg-transparent text-sm sm:text-base text-[#1E293B] dark:text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none py-1.5"
                   />
                   <button
                     type="submit"
-                    className="px-5 sm:px-6 py-2.5 rounded-full bg-[#064E3B] hover:bg-[#053E2F] dark:bg-[#C5A059] dark:hover:bg-[#B89249] text-white dark:text-[#101F1A] text-sm font-bold transition-colors whitespace-nowrap shrink-0"
+                    className="px-5 py-2.5 rounded-full bg-[#1E3A8A] hover:bg-[#172554] dark:bg-[#60A5FA] dark:hover:bg-[#93C5FD] text-white dark:text-[#0B1220] text-sm font-bold transition-colors whitespace-nowrap shrink-0"
                   >
                     Search
                   </button>
                 </form>
 
-                {quickSearchMatches.length > 0 && (
-                  <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-2xl bg-white dark:bg-[#162B24] border border-[#172D25]/12 dark:border-[#84A98C]/20 shadow-xl p-2 text-left">
-                    {quickSearchMatches.map((tool) => (
-                      <Link
-                        key={tool.slug}
-                        to={`/${tool.slug}`}
-                        className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl hover:bg-[#F7F8F5] dark:hover:bg-[#101F1A] transition-colors"
-                      >
-                        <span className="flex items-center gap-2.5 min-w-0">
-                          <ToolIcon
-                            name={tool.iconName}
-                            className="w-4 h-4 text-[#064E3B] dark:text-[#C5A059] shrink-0"
-                          />
-                          <span className="text-sm font-semibold text-[#172D25] dark:text-[#EEF3F0] truncate">
-                            {tool.name}
-                          </span>
-                        </span>
-                        <span className="text-[11px] font-bold text-[#064E3B] dark:text-[#C5A059] whitespace-nowrap">
-                          {tool.categoryShort}
-                        </span>
-                      </Link>
-                    ))}
+                {dropdownOpen && heroQuery.trim().length > 0 && (
+                  <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#111C31] border border-[#1E293B]/15 dark:border-[#60A5FA]/25 shadow-xl overflow-hidden z-30 text-left">
+                    {heroSuggestions.length === 0 ? (
+                      <div className="p-4 text-xs text-[#64748B] dark:text-[#94A3B8]">
+                        No matching calculators for &ldquo;{heroQuery}&rdquo;. Press Enter to browse all tools.
+                      </div>
+                    ) : (
+                      <ul role="listbox" className="divide-y divide-[#1E293B]/6 dark:divide-[#60A5FA]/10">
+                        {heroSuggestions.map((tool, idx) => (
+                          <li key={tool.slug}>
+                            <Link
+                              to={`/${tool.slug}`}
+                              onClick={() => setDropdownOpen(false)}
+                              className={`flex items-center gap-3 px-4 py-3 text-sm transition-colors ${
+                                idx === activeIdx
+                                  ? 'bg-[#1E3A8A]/[0.08] dark:bg-[#60A5FA]/15'
+                                  : 'hover:bg-[#F5F7FC] dark:hover:bg-[#16233B]'
+                              }`}
+                            >
+                              <ToolIcon name={tool.iconName} className="w-4 h-4 text-[#1E3A8A] dark:text-[#60A5FA] shrink-0" />
+                              <span className="font-semibold text-[#1E293B] dark:text-[#F8FAFC] truncate flex-1">
+                                {tool.name}
+                              </span>
+                              <span className="text-[10px] font-bold text-[#1E3A8A] dark:text-[#D4A017] shrink-0">
+                                {tool.categoryShort}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 )}
               </div>
 
-              {/* RajToolBox Primary & Secondary CTA Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-8">
+              {/* Dual CTAs matching RajToolBox */}
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-9">
                 <Link
                   to="/tools"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#064E3B] hover:bg-[#053E2F] text-white text-[15px] font-bold shadow-[0_10px_24px_rgba(6,78,59,0.25)] transition-all whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#1E3A8A] hover:bg-[#172554] text-white text-sm font-bold shadow-[0_6px_18px_rgba(30,58,138,0.22)] transition-colors whitespace-nowrap"
                 >
-                  Explore All Tools ({PROPERTY_TOOLS.length})
+                  Explore All Tools ({TOOL_COUNT})
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <a
-                  href="#popular-tools"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-2xl bg-white dark:bg-[#162B24] border border-[#172D25]/15 dark:border-[#84A98C]/25 text-[#172D25] dark:text-[#EEF3F0] hover:border-[#064E3B]/40 dark:hover:border-[#C5A059]/50 text-[15px] font-bold transition-colors whitespace-nowrap"
+                  href="#popular"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-2xl bg-white dark:bg-[#111C31] border border-[#1E293B]/15 dark:border-[#60A5FA]/25 hover:border-[#1E3A8A]/40 text-[#1E293B] dark:text-[#F1F5F9] text-sm font-bold transition-colors whitespace-nowrap"
                 >
                   Popular Tools
                 </a>
               </div>
 
-              {/* RajToolBox 4-item Feature Trust Grid */}
-              <div className="pt-6 border-t border-[#172D25]/10 dark:border-[#84A98C]/15 grid grid-cols-2 sm:grid-cols-4 gap-y-3 gap-x-4 text-left max-w-xl mx-auto lg:mx-0">
-                <div className="flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#3C564C] dark:text-[#C7D7D0]">
-                  <ShieldCheck className="w-4 h-4 text-[#064E3B] dark:text-[#84A98C] shrink-0" aria-hidden="true" />
-                  <span>100% In-Browser</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#3C564C] dark:text-[#C7D7D0]">
-                  <Zap className="w-4 h-4 text-[#C5A059] shrink-0" aria-hidden="true" />
-                  <span>Zero Waiting Time</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#3C564C] dark:text-[#C7D7D0]">
-                  <Smartphone className="w-4 h-4 text-[#064E3B] dark:text-[#84A98C] shrink-0" aria-hidden="true" />
-                  <span>Mobile Optimized</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-[#3C564C] dark:text-[#C7D7D0]">
-                  <Layers className="w-4 h-4 text-[#C5A059] shrink-0" aria-hidden="true" />
-                  <span>{TOOL_CATEGORIES.length} Categories</span>
-                </div>
+              {/* 4-item trust strip matching RajToolBox */}
+              <div className="pt-6 border-t border-[#1E293B]/10 dark:border-[#60A5FA]/15 grid grid-cols-2 sm:flex sm:flex-wrap justify-center lg:justify-start gap-x-6 gap-y-3 text-xs sm:text-sm font-semibold text-[#475569] dark:text-[#CBD5E1]">
+                <span className="inline-flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#15803D] dark:text-[#4ADE80]" aria-hidden="true" />
+                  100% In-Browser
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-[#D4A017]" aria-hidden="true" />
+                  Instant Results
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Smartphone className="w-4 h-4 text-[#1E3A8A] dark:text-[#60A5FA]" aria-hidden="true" />
+                  Mobile Optimized
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[#1E3A8A] dark:text-[#60A5FA]" aria-hidden="true" />
+                  {TOOL_CATEGORIES.length} Categories • 10 Countries
+                </span>
               </div>
             </div>
 
-            {/* Mandatory Premium Real Estate Hero Image */}
+            {/* Right Hero Estate Image */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden bg-[#064E3B] border border-[#172D25]/12 dark:border-[#C5A059]/25 shadow-[0_18px_45px_rgba(6,78,59,0.16)] dark:shadow-[0_18px_45px_rgba(0,0,0,0.45)]">
+              <div className="relative rounded-3xl overflow-hidden border border-[#1E293B]/12 dark:border-[#60A5FA]/20 shadow-[0_18px_45px_rgba(23,37,84,0.16)] bg-[#172554]">
                 <img
-                  src={SITE_CONFIG.images.heroVilla}
-                  alt="Modern luxury contemporary residential villa with limestone facade, warm architectural gold lighting, floor-to-ceiling glass, and manicured emerald green landscaping"
-                  referrerPolicy="no-referrer"
-                  className="w-full aspect-[16/10] lg:aspect-[4/3] object-cover block"
+                  src={SITE_CONFIG.images.heroEstate}
+                  alt="Modern luxury residential property at dusk representing global real estate valuation and mortgage planning"
+                  className="w-full h-[270px] sm:h-[360px] lg:h-[420px] object-cover"
+                  loading="eager"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101F1A]/90 via-[#101F1A]/45 to-transparent p-5 text-white">
-                  <p className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#E2C686]">
-                    {SITE_CONFIG.brandName} &middot; {SITE_CONFIG.network}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1220]/90 via-[#0B1220]/45 to-transparent p-5 sm:p-6">
+                  <p className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#FDE68A] mb-1">
+                    {SITE_CONFIG.network}
                   </p>
-                  <p className="text-sm sm:text-[15px] font-semibold mt-0.5 leading-snug">
+                  <p className="text-sm sm:text-base font-bold text-white leading-snug">
                     {SITE_CONFIG.tagline}
                   </p>
                 </div>
@@ -268,30 +261,32 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* =========================================================
-          2. FEATURED TOOLS
-         ========================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      {/* Mobile-only Adsterra 320x50 Banner */}
+      <div className="md:hidden py-4 px-4 flex justify-center">
+        <AdsterraBanner320x50 />
+      </div>
+
+      {/* (3) Popular Property Tools */}
+      <section id="popular" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-extrabold tracking-[0.12em] uppercase text-[#064E3B] dark:text-[#C5A059] mb-1.5">
-              Essential Real Estate Utilities
+            <p className="text-xs font-extrabold tracking-[0.08em] uppercase text-[#1E3A8A] dark:text-[#D4A017] mb-1.5">
+              Most Used Calculators
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172D25] dark:text-[#F3F7F4]">
-              Featured Property Calculators
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172554] dark:text-[#F8FAFC]">
+              Popular Property Tools
             </h2>
           </div>
           <Link
-            to="/tools"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#064E3B] dark:text-[#C5A059] hover:underline underline-offset-4 whitespace-nowrap"
+            to="/tools?popular=1"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A8A] dark:text-[#60A5FA] hover:underline whitespace-nowrap"
           >
-            View All 18 Tools
+            View all popular tools
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredTools.map((tool) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {popularTools.map((tool) => (
             <ToolCard
               key={tool.slug}
               tool={tool}
@@ -302,66 +297,128 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Mobile-only 320x50 Banner cleanly between homepage sections */}
-      <AdsterraBanner320x50 className="pb-8 px-4 md:hidden" />
-
-      {/* =========================================================
-          3. POPULAR TOOLS WITH INTERACTIVE CATEGORY FILTER
-         ========================================================= */}
+      {/* (4) 10 Visible Country Cards with Flags */}
       <section
-        id="popular-tools"
-        className="bg-white dark:bg-[#13241E] border-y border-[#172D25]/8 dark:border-[#84A98C]/12 py-12 sm:py-16"
+        id="countries"
+        className="bg-white dark:bg-[#0E172A] border-y border-[#1E293B]/8 dark:border-[#60A5FA]/12 py-14 sm:py-16"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-extrabold tracking-[0.12em] uppercase text-[#064E3B] dark:text-[#C5A059] mb-1.5">
-                Most Used By Buyers &amp; Investors
+              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-[0.08em] uppercase text-[#1E3A8A] dark:text-[#D4A017] mb-1.5">
+                <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
+                International Markets
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172D25] dark:text-[#F3F7F4]">
-                Popular Property Tools
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172554] dark:text-[#F8FAFC]">
+                Explore Tools by Country
               </h2>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label="Filter tools by category"
-              className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#F7F8F5] dark:bg-[#101F1A] border border-[#172D25]/10 dark:border-[#84A98C]/15"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeCategoryFilter === 'all'}
-                onClick={() => setActiveCategoryFilter('all')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-                  activeCategoryFilter === 'all'
-                    ? 'bg-[#064E3B] text-white'
-                    : 'text-[#4F685E] dark:text-[#A8BEB5] hover:text-[#172D25] dark:hover:text-white'
-                }`}
-              >
-                Popular
-              </button>
-              {TOOL_CATEGORIES.slice(0, 5).map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCategoryFilter === cat.id}
-                  onClick={() => setActiveCategoryFilter(cat.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-                    activeCategoryFilter === cat.id
-                      ? 'bg-[#064E3B] text-white'
-                      : 'text-[#4F685E] dark:text-[#A8BEB5] hover:text-[#172D25] dark:hover:text-white'
-                  }`}
-                >
-                  {cat.shortLabel}
-                </button>
-              ))}
+              <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1.5 max-w-2xl">
+                Choose your market to view local currencies, area units, and relevant calculators. No automatic redirects or forced geolocation.
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {popularTools.map((tool) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {COUNTRIES.map((country) => (
+              <Link
+                key={country.slug}
+                to={`/country/${country.slug}/`}
+                className="group rounded-2xl bg-[#F5F7FC] dark:bg-[#111C31] border border-[#1E293B]/10 dark:border-[#60A5FA]/15 p-4 hover:border-[#1E3A8A]/45 dark:hover:border-[#D4A017]/50 hover:shadow-[0_10px_24px_rgba(30,58,138,0.08)] transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-3xl leading-none" aria-hidden="true">
+                      {country.flag}
+                    </span>
+                    <span className="text-[11px] font-bold tracking-wider text-[#1E3A8A] dark:text-[#D4A017]">
+                      {country.currency}
+                    </span>
+                  </div>
+                  <h3 className="text-sm sm:text-base font-bold text-[#172554] dark:text-[#F8FAFC] group-hover:text-[#1E3A8A] dark:group-hover:text-[#60A5FA] leading-tight">
+                    {country.name}
+                  </h3>
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
+                    {country.defaultAreaUnit === 'sqm' ? 'Metric (sq m)' : 'sq ft & acres'}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#1E3A8A] dark:text-[#60A5FA]">
+                  Open Hub
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* (5) 5 Property Tool Categories */}
+      <section id="categories" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div className="mb-8">
+          <p className="text-xs font-extrabold tracking-[0.08em] uppercase text-[#1E3A8A] dark:text-[#D4A017] mb-1.5">
+            Structured Directory
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172554] dark:text-[#F8FAFC]">
+            Property Tool Categories
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {TOOL_CATEGORIES.map((category) => {
+            const count = PROPERTY_TOOLS.filter((t) => t.categoryId === category.id).length;
+            return (
+              <Link
+                key={category.id}
+                to={`/tools?category=${category.id}`}
+                className="group rounded-2xl bg-white dark:bg-[#111C31] border border-[#1E293B]/10 dark:border-[#60A5FA]/15 p-6 hover:border-[#1E3A8A]/40 dark:hover:border-[#60A5FA]/45 hover:shadow-[0_12px_28px_rgba(30,58,138,0.09)] transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/[0.08] dark:bg-[#60A5FA]/15 text-[#1E3A8A] dark:text-[#60A5FA] flex items-center justify-center">
+                      <ToolIcon name={category.iconName} className="w-6 h-6" />
+                    </div>
+                    <span className="text-xs font-bold text-[#15803D] dark:text-[#4ADE80]">
+                      {count} Tools
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-[#172554] dark:text-[#F8FAFC] group-hover:text-[#1E3A8A] dark:group-hover:text-[#60A5FA] mb-2">
+                    {category.name}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                    {category.description}
+                  </p>
+                </div>
+                <span className="mt-5 pt-4 border-t border-[#1E293B]/8 dark:border-[#60A5FA]/12 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A8A] dark:text-[#60A5FA]">
+                  Browse Category
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* (6) Featured Tools */}
+      <section className="bg-white dark:bg-[#0E172A] border-y border-[#1E293B]/8 dark:border-[#60A5FA]/12 py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-extrabold tracking-[0.08em] uppercase text-[#1E3A8A] dark:text-[#D4A017] mb-1.5">
+                Editor Picks
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172554] dark:text-[#F8FAFC]">
+                Featured Tools
+              </h2>
+            </div>
+            <Link
+              to="/tools"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A8A] dark:text-[#60A5FA] hover:underline whitespace-nowrap"
+            >
+              Open full directory
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {featuredTools.map((tool) => (
               <ToolCard
                 key={tool.slug}
                 tool={tool}
@@ -373,76 +430,26 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* =========================================================
-          4. TOOL CATEGORIES (All 8 Required Categories)
-         ========================================================= */}
-      <section id="categories" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="mb-8">
-          <p className="text-xs font-extrabold tracking-[0.12em] uppercase text-[#064E3B] dark:text-[#C5A059] mb-1.5">
-            Browse By Real Estate Discipline
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172D25] dark:text-[#F3F7F4]">
-            Property Tool Categories
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {TOOL_CATEGORIES.map((category) => {
-            const count = getToolsByCategory(category.id).length;
-            return (
-              <Link
-                key={category.id}
-                to={`/category/${category.id}`}
-                className="group rounded-2xl bg-white dark:bg-[#162B24] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-5 shadow-[0_2px_10px_rgba(6,78,59,0.03)] hover:shadow-[0_10px_24px_rgba(6,78,59,0.08)] hover:border-[#064E3B]/30 dark:hover:border-[#C5A059]/40 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="w-11 h-11 rounded-xl bg-[#064E3B]/[0.07] dark:bg-[#C5A059]/12 text-[#064E3B] dark:text-[#C5A059] flex items-center justify-center">
-                      <ToolIcon name={category.iconName} className="w-5 h-5" />
-                    </span>
-                    <span className="font-numeric text-xs font-bold text-[#647D73] dark:text-[#9BB3A9]">
-                      {count} {count === 1 ? 'Tool' : 'Tools'}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] group-hover:text-[#064E3B] dark:group-hover:text-[#D9BA7C] transition-colors mb-1.5">
-                    {category.name}
-                  </h3>
-                  <p className="text-xs sm:text-[13px] leading-relaxed text-[#526B61] dark:text-[#A4B9B0]">
-                    {category.description}
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-[#172D25]/8 dark:border-[#84A98C]/12 flex items-center gap-1.5 text-xs font-bold text-[#064E3B] dark:text-[#C5A059]">
-                  Explore Category
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* =========================================================
-          5. RECENTLY ADDED TOOLS
-         ========================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16">
+      {/* (7) Recently Added Tools */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-extrabold tracking-[0.12em] uppercase text-[#064E3B] dark:text-[#C5A059] mb-1.5">
-              Latest Releases
+            <p className="text-xs font-extrabold tracking-[0.08em] uppercase text-[#15803D] dark:text-[#4ADE80] mb-1.5">
+              Expanded Platform
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172D25] dark:text-[#F3F7F4]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172554] dark:text-[#F8FAFC]">
               Recently Added Tools
             </h2>
           </div>
           <Link
-            to="/tools"
-            className="text-sm font-bold text-[#064E3B] dark:text-[#C5A059] hover:underline underline-offset-4"
+            to="/tools?recent=1"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A8A] dark:text-[#60A5FA] hover:underline whitespace-nowrap"
           >
-            Browse Full Catalog
+            View recently added
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {recentTools.map((tool) => (
             <ToolCard
               key={tool.slug}
@@ -452,251 +459,61 @@ export function HomePage() {
             />
           ))}
         </div>
-      </section>
 
-      {/* =========================================================
-          6. HOW RAJPROPERTYBOX WORKS (With Construction Blueprint Image)
-         ========================================================= */}
-      <section className="bg-white dark:bg-[#13241E] border-y border-[#172D25]/8 dark:border-[#84A98C]/12 py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <div>
-                <p className="text-xs font-extrabold tracking-[0.12em] uppercase text-[#064E3B] dark:text-[#C5A059] mb-1.5">
-                  Transparent Property Workflow
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172D25] dark:text-[#F3F7F4]">
-                  How RajPropertyBox Works
-                </h2>
-              </div>
-
-              <div className="space-y-5">
-                <div className="flex gap-4">
-                  <span className="font-numeric text-sm font-bold text-[#064E3B] dark:text-[#C5A059] pt-0.5 shrink-0">
-                    01.
-                  </span>
-                  <div>
-                    <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] mb-1">
-                      Select Your Real Estate Calculator
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#526B61] dark:text-[#A4B9B0]">
-                      Pick from 18 specialized calculators covering home loan EMIs, carpet &amp;
-                      super built-up areas, regional land units, stamp duty, construction budgets,
-                      and rental yields.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <span className="font-numeric text-sm font-bold text-[#064E3B] dark:text-[#C5A059] pt-0.5 shrink-0">
-                    02.
-                  </span>
-                  <div>
-                    <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] mb-1">
-                      Enter Verified Local Numbers
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#526B61] dark:text-[#A4B9B0]">
-                      Customize area units, state registration presets, regional Bigha definitions,
-                      or contractor quotes. Inputs validate automatically so impossible or negative
-                      values never skew results.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <span className="font-numeric text-sm font-bold text-[#064E3B] dark:text-[#C5A059] pt-0.5 shrink-0">
-                    03.
-                  </span>
-                  <div>
-                    <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] mb-1">
-                      Review Formulas, Copy &amp; Download Reports
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#526B61] dark:text-[#A4B9B0]">
-                      Inspect transparent mathematical formulas, year-by-year amortization or
-                      comparison tables, copy instant summaries, or download CSV/text reports for
-                      your records.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden border border-[#172D25]/10 dark:border-[#84A98C]/15 bg-[#064E3B]/5 shadow-[0_12px_32px_rgba(6,78,59,0.08)]">
-                <img
-                  src={SITE_CONFIG.images.constructionPlan}
-                  alt="Residential house architectural floor plan with brass scale ruler, marble tile sample, and timber swatch on stone desk"
-                  referrerPolicy="no-referrer"
-                  className="w-full aspect-[4/3] object-cover block"
-                />
-              </div>
-            </div>
-          </div>
+        {/* Non-intrusive Native Ad Unit */}
+        <div className="mt-12">
+          <AdsterraNativeBanner />
         </div>
       </section>
 
-      {/* =========================================================
-          7. WHY USE RAJPROPERTYBOX? (With Modern Apartment & Planned Estate Imagery)
-         ========================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="rounded-2xl overflow-hidden border border-[#172D25]/10 dark:border-[#84A98C]/15 bg-[#064E3B]/5 shadow-[0_12px_32px_rgba(6,78,59,0.08)]">
-              <img
-                src={SITE_CONFIG.images.apartmentExterior}
-                alt="Contemporary residential apartment building with warm limestone facade, bronze railings, and deep emerald terrace landscaping"
-                referrerPolicy="no-referrer"
-                className="w-full aspect-[4/3] object-cover block"
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
-            <div>
-              <p className="text-xs font-extrabold tracking-[0.12em] uppercase text-[#064E3B] dark:text-[#C5A059] mb-1.5">
-                Built On RajToolBox Precision Standards
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172D25] dark:text-[#F3F7F4]">
-                Why Use RajPropertyBox?
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="rounded-2xl bg-white dark:bg-[#162B24] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-5">
-                <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] mb-1.5">
-                  Honest Formulas &amp; Disclosures
-                </h3>
-                <p className="text-sm leading-relaxed text-[#526B61] dark:text-[#A4B9B0]">
-                  Every tool displays its exact formula, rounding behavior, and clear distinction
-                  between mathematical estimates and certified statutory valuations.
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-white dark:bg-[#162B24] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-5">
-                <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] mb-1.5">
-                  Regional Indian Accuracy
-                </h3>
-                <p className="text-sm leading-relaxed text-[#526B61] dark:text-[#A4B9B0]">
-                  Never guesses one universal Bigha or one universal stamp duty rate—always lets you
-                  select regional rules or enter exact Sub-Registrar rates.
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-white dark:bg-[#162B24] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-5">
-                <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] mb-1.5">
-                  100% Private Browser Execution
-                </h3>
-                <p className="text-sm leading-relaxed text-[#526B61] dark:text-[#A4B9B0]">
-                  No logins, no broker spam calls, and no server storage of your property budget or
-                  loan figures. Everything runs locally at zero latency.
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-white dark:bg-[#162B24] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-5">
-                <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] mb-1.5">
-                  30 Companion Property Guides
-                </h3>
-                <p className="text-sm leading-relaxed text-[#526B61] dark:text-[#A4B9B0]">
-                  Every calculator links directly to plain-English real estate guides covering RERA
-                  carpet area, home loan math, land documents, and buying checks.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          8. PROPERTY INFORMATION & SEO GUIDES SHOWCASE
-         ========================================================= */}
-      <section className="bg-white dark:bg-[#13241E] border-y border-[#172D25]/8 dark:border-[#84A98C]/12 py-12 sm:py-16">
+      {/* (8) Why Choose RajPropertyBox */}
+      <section className="bg-[#172554] text-white py-14 sm:py-16 border-t border-[#D4A017]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-extrabold tracking-[0.12em] uppercase text-[#064E3B] dark:text-[#C5A059] mb-1.5">
-                Real Estate Knowledge Library
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172D25] dark:text-[#F3F7F4] mb-3">
-                Property Guides, Formulas &amp; Buyer Checklists
-              </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-[#526B61] dark:text-[#A4B9B0] max-w-2xl">
-                Explore 30 in-depth real estate guides explaining carpet vs. super built-up area,
-                state-wise Bigha standards, home loan amortization, stamp duty rules, construction
-                budgeting, and rental yield analysis.
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-[#172D25]/10 dark:border-[#84A98C]/15 bg-[#064E3B]/5">
-                <img
-                  src={SITE_CONFIG.images.plannedEstate}
-                  alt="Aerial view of planned residential estate plots, modern courtyard homes, and lush emerald green landscaping"
-                  referrerPolicy="no-referrer"
-                  className="w-full aspect-[16/9] object-cover block"
-                />
-              </div>
-            </div>
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-extrabold tracking-[0.12em] uppercase text-[#FDE68A] mb-2">
+              Transparent Math. Zero Guesswork.
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Why Choose {SITE_CONFIG.brandName}
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {PROPERTY_ARTICLES.slice(0, 6).map((article) => (
-              <article
-                key={article.slug}
-                className="group rounded-2xl bg-[#F7F8F5] dark:bg-[#162B24] border border-[#172D25]/10 dark:border-[#84A98C]/15 p-5 hover:border-[#064E3B]/35 dark:hover:border-[#C5A059]/40 transition-colors flex flex-col justify-between"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Calculator,
+                title: '36 Verified Calculators',
+                desc: 'Clean, auditable formulas covering valuation, mortgages, rental yields, land area, construction, and transaction costs.',
+              },
+              {
+                icon: Globe2,
+                title: 'Built for 10 Countries',
+                desc: 'Supports INR, USD, GBP, CAD, AUD, EUR, AED, SGD, and JPY with metric and imperial unit flexibility.',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'No Fabricated Tax Rates',
+                desc: 'Stamp duties, registration charges, and construction costs always use your entered local rates—never outdated guesses.',
+              },
+              {
+                icon: Zap,
+                title: 'Private & Fast',
+                desc: 'Every calculation runs locally in your browser with zero sign-up required, bookmark saving, and downloadable reports.',
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl bg-white/[0.06] border border-white/12 p-6"
               >
-                <div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#064E3B] dark:text-[#C5A059] mb-2">
-                    <span>{article.category}</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span className="text-[#647D73] dark:text-[#9BB3A9]">{article.readTime}</span>
-                  </div>
-                  <h3 className="text-base font-bold text-[#172D25] dark:text-[#F3F7F4] group-hover:text-[#064E3B] dark:group-hover:text-[#D9BA7C] transition-colors mb-2 leading-snug">
-                    <Link to={`/guides/${article.slug}`}>{article.title}</Link>
-                  </h3>
-                  <p className="text-sm text-[#526B61] dark:text-[#A4B9B0] line-clamp-2 mb-4">
-                    {article.intro}
-                  </p>
+                <div className="w-11 h-11 rounded-xl bg-[#D4A017]/20 text-[#FDE68A] flex items-center justify-center mb-4">
+                  <item.icon className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <Link
-                  to={`/guides/${article.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#064E3B] dark:text-[#C5A059]"
-                >
-                  <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                  Read Guide
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-              </article>
+                <h3 className="text-base font-bold mb-2">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-blue-100/85">{item.desc}</p>
+              </div>
             ))}
           </div>
-
-          <div className="mt-8 text-center">
-            <Link
-              to="/guides"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#064E3B] hover:bg-[#053E2F] text-white text-sm font-bold transition-colors whitespace-nowrap"
-            >
-              Browse All {PROPERTY_ARTICLES.length} Real Estate Guides
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          {/* Adsterra Native Banner below Property Guides Showcase */}
-          <AdsterraNativeBanner className="mt-10" />
         </div>
-      </section>
-
-      {/* =========================================================
-          9. HOMEPAGE FAQs
-         ========================================================= */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="text-center mb-8">
-          <p className="text-xs font-extrabold tracking-[0.12em] uppercase text-[#064E3B] dark:text-[#C5A059] mb-1.5">
-            Common Questions
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#172D25] dark:text-[#F3F7F4]">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <FaqAccordion items={HOMEPAGE_FAQS} />
       </section>
     </>
   );
