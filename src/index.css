@@ -5,24 +5,26 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-estate-blue: #1E3A8A;
-  --color-estate-blue-hover: #172554;
-  --color-deep-navy: #172554;
-  --color-premium-gold: #D4A017;
-  --color-premium-gold-soft: #E5BC4C;
-  --color-property-green: #15803D;
-  --color-sky-accent: #60A5FA;
-  --color-canvas-light: #F5F7FC;
-  --color-canvas-dark: #0B1220;
-  --color-surface-dark: #111C31;
-  --color-surface-dark-elevated: #16233B;
-  --color-ink-main: #1E293B;
+  /* Exact Requested Premium 3D Neon Palette */
+  --color-midnight-navy: #020817;
+  --color-dark-royal: #071B3D;
+  --color-electric-blue: #00B8FF;
+  --color-neon-cyan: #00F5D4;
+  --color-royal-purple: #8B35FF;
+  --color-neon-magenta: #F000D8;
+  --color-golden-yellow: #FFD000;
+  --color-emerald-neon: #00D68F;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
   }
 
   h1, h2, h3 {
@@ -31,7 +33,7 @@
 
   input[type="number"]::-webkit-inner-spin-button,
   input[type="number"]::-webkit-outer-spin-button {
-    opacity: 0.6;
+    opacity: 0.65;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -51,16 +53,153 @@
   font-variant-numeric: tabular-nums;
 }
 
-.rpb-hero-gradient-text {
-  background: linear-gradient(100deg, #1E3A8A 0%, #2563EB 52%, #B8860B 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Sophisticated Midnight Navy + Royal Blue + Purple Atmospheric Backdrop */
+.rpb-cosmic-bg {
+  background-color: #F2F6FF;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 10% 0%, rgba(0, 184, 255, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 92% 8%, rgba(139, 53, 255, 0.12), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 95%, rgba(0, 214, 143, 0.08), transparent 65%);
 }
 
-.dark .rpb-hero-gradient-text {
-  background: linear-gradient(100deg, #60A5FA 0%, #93C5FD 50%, #D4A017 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.dark .rpb-cosmic-bg {
+  background-color: #020817;
+  background-image:
+    radial-gradient(ellipse 65% 42% at 12% 0%, rgba(0, 184, 255, 0.18), transparent 58%),
+    radial-gradient(ellipse 58% 46% at 92% 6%, rgba(139, 53, 255, 0.24), transparent 60%),
+    radial-gradient(ellipse 46% 36% at 55% 42%, rgba(7, 27, 61, 0.85), transparent 65%),
+    radial-gradient(ellipse 55% 38% at 15% 88%, rgba(240, 0, 216, 0.11), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 88% 92%, rgba(0, 245, 212, 0.10), transparent 60%);
+}
+
+/* Glassmorphism panels */
+.rpb-glass {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(7, 27, 61, 0.10);
+  box-shadow: 0 10px 30px rgba(7, 27, 61, 0.08);
+}
+
+.dark .rpb-glass {
+  background: linear-gradient(155deg, rgba(10, 28, 66, 0.78) 0%, rgba(4, 13, 33, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 184, 255, 0.22);
+  box-shadow:
+    0 12px 34px rgba(2, 8, 23, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Glossy 3D circular orb sheen */
+.rpb-orb-3d {
+  position: relative;
+  box-shadow:
+    inset 0 6px 14px rgba(255, 255, 255, 0.28),
+    inset 0 -8px 16px rgba(2, 8, 23, 0.45);
+}
+
+.rpb-orb-3d::before {
+  content: '';
+  position: absolute;
+  inset: 4px 10% auto 10%;
+  height: 36%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* Gold metallic CTA button */
+.rpb-btn-gold {
+  background: linear-gradient(135deg, #FFE04A 0%, #FFD000 55%, #F59E0B 100%);
+  color: #020817;
+  box-shadow:
+    0 8px 24px rgba(255, 208, 0, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.rpb-btn-gold:hover {
+  background: linear-gradient(135deg, #FFEA75 0%, #FFD000 60%, #FB923C 100%);
+  box-shadow:
+    0 10px 30px rgba(255, 208, 0, 0.5),
+    inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Emerald / Neon Cyan CTA button */
+.rpb-btn-emerald {
+  background: linear-gradient(135deg, #4ADE80 0%, #00D68F 55%, #00F5D4 100%);
+  color: #020817;
+  box-shadow:
+    0 8px 24px rgba(0, 214, 143, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.rpb-btn-emerald:hover {
+  box-shadow:
+    0 10px 30px rgba(0, 245, 212, 0.5),
+    inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Hide scrollbars cleanly on carousels */
+.rpb-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.rpb-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth GPU-friendly 3D animations */
+@keyframes rpb-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes rpb-float-alt {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+
+@keyframes rpb-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rpb-pulse-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.rpb-animate-float {
+  animation: rpb-float-slow 5.6s ease-in-out infinite;
+}
+
+.rpb-animate-float-alt {
+  animation: rpb-float-alt 6.4s ease-in-out infinite;
+}
+
+.rpb-animate-spin-slow {
+  animation: rpb-spin-slow 26s linear infinite;
+}
+
+.rpb-animate-pulse-glow {
+  animation: rpb-pulse-glow 4.5s ease-in-out infinite;
 }

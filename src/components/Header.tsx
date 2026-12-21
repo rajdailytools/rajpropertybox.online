@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Globe2, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Globe2, Heart, LayoutGrid, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { COUNTRIES } from '../data/countries';
 import { TOOL_CATEGORIES } from '../data/siteConfig';
-import { useCountry } from '../context/CountryContext';
+import { useBookmarks } from '../hooks/useBookmarks';
 import type { ThemeMode } from '../hooks/useTheme';
 
 interface HeaderProps {
@@ -13,17 +13,17 @@ interface HeaderProps {
   onOpenSearch: () => void;
 }
 
-const NAV_LINKS = [
-  { label: 'All Tools', to: '/tools' },
-  { label: 'Countries', to: '/#countries' },
-  { label: 'Categories', to: '/#categories' },
+const DESKTOP_LINKS = [
+  { label: 'Home', to: '/' },
+  { label: 'Tools', to: '/tools' },
+  { label: 'Categories', to: '/categories' },
+  { label: 'Countries', to: '/countries' },
   { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
 ];
 
 export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const { selectedCountry } = useCountry();
+  const { bookmarks } = useBookmarks();
   const location = useLocation();
 
   useEffect(() => {
@@ -41,30 +41,42 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full h-16 bg-white/95 dark:bg-[#0B1220]/95 backdrop-blur-md border-b border-[#1E293B]/10 dark:border-[#60A5FA]/15">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          <Link
-            to="/"
-            className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] rounded-lg"
-            aria-label="RajPropertyBox home"
-          >
-            <BrandLogo size="md" />
-          </Link>
+      <header className="sticky top-0 z-40 w-full h-16 bg-white/90 dark:bg-[#020817]/88 backdrop-blur-xl border-b border-slate-200/80 dark:border-[#00B8FF]/22 shadow-[0_6px_28px_rgba(2,8,23,0.12)] dark:shadow-[0_8px_32px_rgba(2,8,23,0.65)]">
+        <div className="max-w-7xl mx-auto h-full px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
+          {/* Left: Hamburger + 3D House Logo + Brand Name & Subtitle */}
+          <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-100/70 dark:bg-[#071B3D]/70 text-[#071B3D] dark:text-white hover:border-[#00B8FF] inline-flex items-center justify-center transition-colors shrink-0"
+            >
+              <Menu className="w-[18px] h-[18px]" aria-hidden="true" />
+            </button>
 
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
-            {NAV_LINKS.map((item) => {
-              const isActive =
-                item.to === '/tools'
-                  ? location.pathname === '/tools'
-                  : item.to === location.pathname;
+            <Link
+              to="/"
+              className="min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00B8FF] rounded-lg"
+              aria-label="RajPropertyBox home"
+            >
+              <BrandLogo size="md" showSubtitle />
+            </Link>
+          </div>
+
+          {/* Center desktop navigation */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6 shrink-0">
+            {DESKTOP_LINKS.map((item) => {
+              const active =
+                item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to);
               return (
                 <Link
-                  key={item.label}
+                  key={item.to}
                   to={item.to}
-                  className={`text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                    isActive
-                      ? 'text-[#1E3A8A] dark:text-[#60A5FA]'
-                      : 'text-[#475569] dark:text-[#CBD5E1] hover:text-[#1E3A8A] dark:hover:text-[#60A5FA]'
+                  className={`text-sm font-bold whitespace-nowrap transition-colors ${
+                    active
+                      ? 'text-[#0284C7] dark:text-[#FFD000]'
+                      : 'text-slate-700 dark:text-slate-200 hover:text-[#00B8FF]'
                   }`}
                 >
                   {item.label}
@@ -73,89 +85,87 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
             })}
           </nav>
 
-          {/* Exact RajToolBox rounded-square action buttons */}
-          <div className="flex items-center gap-2 shrink-0">
-            {selectedCountry && (
-              <Link
-                to={`/country/${selectedCountry.slug}/`}
-                title={`Active country preference: ${selectedCountry.name}`}
-                className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3 rounded-xl border border-[#1E293B]/12 dark:border-[#60A5FA]/20 bg-[#F5F7FC] dark:bg-[#111C31] text-xs font-bold text-[#1E3A8A] dark:text-[#60A5FA] hover:border-[#1E3A8A]/40 transition-colors whitespace-nowrap"
-              >
-                <span aria-hidden="true">{selectedCountry.flag}</span>
-                <span>{selectedCountry.currency}</span>
-              </Link>
-            )}
-
+          {/* Right: Search, Favourite, Light/Dark Toggle (always visible on 320px+) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onOpenSearch}
               aria-label="Search property tools"
-              className="w-10 h-10 rounded-xl border border-[#1E293B]/12 dark:border-[#60A5FA]/20 bg-white dark:bg-[#111C31] text-[#1E3A8A] dark:text-[#60A5FA] hover:border-[#1E3A8A]/40 dark:hover:border-[#60A5FA]/50 hover:bg-[#F5F7FC] dark:hover:bg-[#16233B] inline-flex items-center justify-center transition-colors shrink-0"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-200 dark:border-[#00B8FF]/30 bg-slate-100/70 dark:bg-[#071B3D]/80 text-[#071B3D] dark:text-white hover:border-[#00B8FF] hover:shadow-[0_0_14px_rgba(0,184,255,0.4)] inline-flex items-center justify-center transition-all shrink-0"
             >
-              <Search className="w-[18px] h-[18px]" aria-hidden="true" />
+              <Search className="w-[17px] h-[17px]" aria-hidden="true" />
             </button>
+
+            <Link
+              to="/saved"
+              aria-label={`Saved property tools (${bookmarks.length})`}
+              className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-200 dark:border-[#8B35FF]/40 bg-slate-100/70 dark:bg-[#071B3D]/80 text-[#071B3D] dark:text-white hover:border-[#F000D8] hover:shadow-[0_0_14px_rgba(240,0,216,0.4)] inline-flex items-center justify-center transition-all shrink-0"
+            >
+              <Heart
+                className={`w-[17px] h-[17px] ${bookmarks.length > 0 ? 'fill-[#F000D8] text-[#F000D8]' : ''}`}
+                aria-hidden="true"
+              />
+              {bookmarks.length > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[#F000D8] text-white text-[9px] font-extrabold flex items-center justify-center leading-none">
+                  {bookmarks.length > 9 ? '9+' : bookmarks.length}
+                </span>
+              )}
+            </Link>
 
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="w-10 h-10 rounded-xl border border-[#1E293B]/12 dark:border-[#60A5FA]/20 bg-white dark:bg-[#111C31] text-[#1E293B] dark:text-[#D4A017] hover:border-[#1E3A8A]/40 dark:hover:border-[#D4A017]/50 hover:bg-[#F5F7FC] dark:hover:bg-[#16233B] inline-flex items-center justify-center transition-colors shrink-0"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-[#FFD000]/80 bg-gradient-to-br from-[#FFD000]/25 to-[#071B3D]/90 dark:from-[#FFD000]/25 dark:to-[#020817] text-[#B45309] dark:text-[#FFD000] shadow-[0_0_16px_rgba(255,208,0,0.35)] hover:shadow-[0_0_24px_rgba(255,208,0,0.6)] inline-flex items-center justify-center transition-all shrink-0"
             >
               {theme === 'dark' ? (
-                <Sun className="w-[18px] h-[18px]" aria-hidden="true" />
+                <Sun className="w-[17px] h-[17px]" aria-hidden="true" />
               ) : (
-                <Moon className="w-[18px] h-[18px]" aria-hidden="true" />
+                <Moon className="w-[17px] h-[17px]" aria-hidden="true" />
               )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open menu"
-              aria-expanded={drawerOpen}
-              className="w-10 h-10 rounded-xl border border-[#1E293B]/12 dark:border-[#60A5FA]/20 bg-white dark:bg-[#111C31] text-[#1E293B] dark:text-[#E2E8F0] hover:border-[#1E3A8A]/40 hover:bg-[#F5F7FC] dark:hover:bg-[#16233B] inline-flex items-center justify-center transition-colors shrink-0 lg:hidden"
-            >
-              <Menu className="w-[18px] h-[18px]" aria-hidden="true" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile slide-over drawer */}
+      {/* Slide-over Navigation Drawer */}
       {drawerOpen && (
-        <div
-          className="fixed inset-0 z-50 lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Navigation menu"
-        >
+        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Navigation menu">
           <div
-            className="fixed inset-0 bg-[#0B1220]/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#020817]/75 backdrop-blur-xs"
             onClick={() => setDrawerOpen(false)}
           />
-          <aside className="fixed top-0 right-0 bottom-0 w-full max-w-xs bg-white dark:bg-[#0B1220] border-l border-[#1E293B]/10 dark:border-[#60A5FA]/15 shadow-2xl flex flex-col overflow-y-auto">
-            <div className="h-16 px-5 border-b border-[#1E293B]/10 dark:border-[#60A5FA]/15 flex items-center justify-between shrink-0">
+          <aside className="fixed top-0 left-0 bottom-0 w-full max-w-[300px] bg-white dark:bg-[#040D22] border-r border-slate-200 dark:border-[#00B8FF]/25 shadow-2xl flex flex-col overflow-y-auto">
+            <div className="h-16 px-4 border-b border-slate-200 dark:border-[#00B8FF]/20 flex items-center justify-between shrink-0">
               <BrandLogo size="sm" />
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                aria-label="Close menu"
-                className="w-9 h-9 rounded-xl border border-[#1E293B]/12 dark:border-[#60A5FA]/20 inline-flex items-center justify-center text-[#1E293B] dark:text-[#E2E8F0]"
+                aria-label="Close navigation menu"
+                className="w-9 h-9 rounded-xl border border-slate-200 dark:border-white/15 inline-flex items-center justify-center text-[#071B3D] dark:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-5 space-y-6">
+            <div className="p-4 space-y-6">
               <div className="space-y-1">
-                <p className="text-[11px] font-bold tracking-[0.08em] uppercase text-[#1E3A8A] dark:text-[#D4A017] px-3 mb-2">
-                  Navigation
+                <p className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-[#0284C7] dark:text-[#FFD000] px-3 mb-2">
+                  Platform
                 </p>
-                {NAV_LINKS.map((item) => (
+                {[
+                  { label: 'Home', to: '/' },
+                  { label: 'All Property Tools', to: '/tools' },
+                  { label: 'All 15 Categories', to: '/categories' },
+                  { label: 'Countries (10)', to: '/countries' },
+                  { label: `Saved Tools (${bookmarks.length})`, to: '/saved' },
+                  { label: 'About Us', to: '/about' },
+                  { label: 'Contact Us', to: '/contact' },
+                ].map((item) => (
                   <Link
-                    key={item.label}
+                    key={item.to}
                     to={item.to}
-                    className="block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#1E293B] dark:text-[#F1F5F9] hover:bg-[#F5F7FC] dark:hover:bg-[#111C31]"
+                    className="block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] dark:text-white hover:bg-[#00B8FF]/12 hover:text-[#0284C7] dark:hover:text-[#00F5D4]"
                   >
                     {item.label}
                   </Link>
@@ -163,22 +173,23 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
               </div>
 
               <div className="space-y-1">
-                <p className="text-[11px] font-bold tracking-[0.08em] uppercase text-[#1E3A8A] dark:text-[#D4A017] px-3 mb-2">
-                  Categories
+                <p className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-[0.08em] uppercase text-[#0284C7] dark:text-[#FFD000] px-3 mb-2">
+                  <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+                  15 Tool Categories
                 </p>
                 {TOOL_CATEGORIES.map((cat) => (
                   <Link
-                    key={cat.id}
-                    to={`/tools?category=${cat.id}`}
-                    className="block px-3 py-2 rounded-xl text-sm text-[#475569] dark:text-[#94A3B8] hover:text-[#1E3A8A] dark:hover:text-[#60A5FA] hover:bg-[#F5F7FC] dark:hover:bg-[#111C31]"
+                    key={cat.slug}
+                    to={`/category/${cat.slug}/`}
+                    className="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-[#8B35FF]/12 hover:text-[#0284C7] dark:hover:text-[#00F5D4]"
                   >
                     {cat.name}
                   </Link>
                 ))}
               </div>
 
-              <div className="space-y-2">
-                <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.08em] uppercase text-[#1E3A8A] dark:text-[#D4A017] px-3">
+              <div className="space-y-2 pb-6">
+                <p className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-[0.08em] uppercase text-[#0284C7] dark:text-[#FFD000] px-3">
                   <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
                   Countries (10)
                 </p>
@@ -187,7 +198,7 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
                     <Link
                       key={c.slug}
                       to={`/country/${c.slug}/`}
-                      className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#1E293B] dark:text-[#E2E8F0] bg-[#F5F7FC] dark:bg-[#111C31] hover:border-[#1E3A8A]/40 border border-transparent"
+                      className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#0F172A] dark:text-white bg-slate-100 dark:bg-[#071B3D]/80 border border-slate-200 dark:border-[#00B8FF]/20 hover:border-[#00B8FF]"
                     >
                       <span aria-hidden="true">{c.flag}</span>
                       <span className="truncate">{c.shortName}</span>

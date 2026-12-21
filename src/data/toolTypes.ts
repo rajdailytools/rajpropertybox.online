@@ -1,6 +1,8 @@
 import type { FaqItem } from '../components/FaqAccordion';
+import type { NeonAccent } from './siteConfig';
 
 export type ToolType = 'calculator' | 'estimator' | 'converter' | 'comparison';
+export type PropertyPurpose = 'buying' | 'selling' | 'renting' | 'investing' | 'building' | 'planning';
 
 export interface ToolExample {
   title: string;
@@ -16,6 +18,8 @@ export interface PropertyToolMeta {
   categoryId: string;
   categoryShort: string;
   toolType: ToolType;
+  propertyPurpose?: PropertyPurpose;
+  accent?: NeonAccent;
   iconName: string;
   shortDescription: string;
   seoTitle: string;

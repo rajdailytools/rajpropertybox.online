@@ -14,6 +14,7 @@ import {
   Globe2,
   Grid3x3,
   Hammer,
+  Handshake,
   HardHat,
   Home,
   KeyRound,
@@ -25,6 +26,7 @@ import {
   PaintBucket,
   Paintbrush,
   Percent,
+  PieChart,
   PiggyBank,
   Receipt,
   RefreshCw,
@@ -36,6 +38,7 @@ import {
   TrendingDown,
   TrendingUp,
   Wallet,
+  Wrench,
   Zap,
 } from 'lucide-react';
 
@@ -55,6 +58,7 @@ const ICON_MAP: Record<string, typeof Home> = {
   Globe2,
   Grid3x3,
   Hammer,
+  Handshake,
   HardHat,
   Home,
   KeyRound,
@@ -66,6 +70,7 @@ const ICON_MAP: Record<string, typeof Home> = {
   PaintBucket,
   Paintbrush,
   Percent,
+  PieChart,
   PiggyBank,
   Receipt,
   RefreshCw,
@@ -77,6 +82,7 @@ const ICON_MAP: Record<string, typeof Home> = {
   TrendingDown,
   TrendingUp,
   Wallet,
+  Wrench,
   Zap,
 };
 

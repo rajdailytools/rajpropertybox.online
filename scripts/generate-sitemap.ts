@@ -25,11 +25,13 @@ function escapeXml(value: string): string {
 const entries: SitemapEntry[] = [
   { loc: `${BASE}/`, changefreq: 'weekly', priority: '1.0' },
   { loc: `${BASE}/tools`, changefreq: 'weekly', priority: '0.9' },
-  // 5 Category filter canonical entry points
+  { loc: `${BASE}/categories`, changefreq: 'weekly', priority: '0.9' },
+  { loc: `${BASE}/countries`, changefreq: 'weekly', priority: '0.85' },
+  // 15 Individual Category Pages (canonical trailing slash)
   ...TOOL_CATEGORIES.map((cat) => ({
-    loc: `${BASE}/tools?category=${encodeURIComponent(cat.id)}`,
+    loc: `${BASE}/category/${cat.slug}/`,
     changefreq: 'weekly' as const,
-    priority: '0.8',
+    priority: '0.85',
   })),
   // 10 Individual Country Pages (canonical trailing slash)
   ...COUNTRIES.map((country) => ({
@@ -37,13 +39,13 @@ const entries: SitemapEntry[] = [
     changefreq: 'weekly' as const,
     priority: '0.85',
   })),
-  // Exact 36 Canonical Property Tools
+  // Exact 54 Canonical Property Tools
   ...PROPERTY_TOOLS.map((tool) => ({
     loc: `${BASE}/${tool.slug}`,
     changefreq: 'monthly' as const,
     priority: tool.popular ? '0.9' : '0.8',
   })),
-  // Trust & Legal Pages
+  // Trust & Legal Pages (excludes /saved, /404, search URLs)
   { loc: `${BASE}/about`, changefreq: 'monthly', priority: '0.5' },
   { loc: `${BASE}/contact`, changefreq: 'monthly', priority: '0.5' },
   { loc: `${BASE}/privacy-policy`, changefreq: 'monthly', priority: '0.4' },

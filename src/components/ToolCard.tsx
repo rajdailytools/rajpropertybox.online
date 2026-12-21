@@ -1,70 +1,113 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bookmark } from 'lucide-react';
+import { NEON_ACCENT_STYLES } from '../data/siteConfig';
 import type { PropertyToolMeta } from '../data/toolsData';
-import { ToolIcon } from './ToolIcon';
+import { CircularIconBadge } from './CircularIconBadge';
 
 interface ToolCardProps {
   tool: PropertyToolMeta;
   bookmarked?: boolean;
   onToggleBookmark?: (slug: string) => void;
+  /** 'circle' = circular 3D icon orb card (category/directory consistency); 'pill' = horizontal neon strip matching Featured Tools */
+  variant?: 'circle' | 'pill';
 }
 
-export function ToolCard({ tool, bookmarked = false, onToggleBookmark }: ToolCardProps) {
-  return (
-    <article className="group relative flex flex-col justify-between rounded-2xl bg-white dark:bg-[#111C31] border border-[#1E293B]/10 dark:border-[#60A5FA]/15 p-6 shadow-[0_2px_10px_rgba(30,58,138,0.04)] hover:shadow-[0_12px_28px_rgba(30,58,138,0.10)] dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)] hover:border-[#1E3A8A]/35 dark:hover:border-[#60A5FA]/45 transition-all duration-200">
-      <div>
-        {/* Exact RajToolBox card anatomy: soft square icon left, unboxed category + bookmark right */}
-        <div className="flex items-start justify-between gap-3 mb-5">
-          <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/[0.08] dark:bg-[#60A5FA]/15 text-[#1E3A8A] dark:text-[#60A5FA] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-[1.03]">
-            <ToolIcon name={tool.iconName} className="w-6 h-6" />
-          </div>
+export function ToolCard({
+  tool,
+  bookmarked = false,
+  onToggleBookmark,
+  variant = 'circle',
+}: ToolCardProps) {
+  const accent = tool.accent ?? 'blue';
+  const style = NEON_ACCENT_STYLES[accent];
 
-          <div className="flex items-center gap-2 pt-1">
-            <span className="text-[11px] font-bold tracking-[0.06em] text-[#1E3A8A] dark:text-[#D4A017] whitespace-nowrap">
-              {tool.categoryShort}
-            </span>
-            {onToggleBookmark && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onToggleBookmark(tool.slug);
-                }}
-                aria-label={bookmarked ? `Remove ${tool.name} from saved tools` : `Save ${tool.name}`}
-                aria-pressed={bookmarked}
-                className={`relative z-10 p-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] dark:focus-visible:ring-[#D4A017] ${
-                  bookmarked
-                    ? 'text-[#D4A017] bg-[#D4A017]/12'
-                    : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#1E3A8A] dark:hover:text-[#D4A017] hover:bg-[#1E3A8A]/5 dark:hover:bg-white/5'
-                }`}
-              >
-                <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-current' : ''}`} />
-              </button>
-            )}
-          </div>
+  if (variant === 'pill') {
+    return (
+      <article
+        className={`group relative overflow-hidden flex items-center gap-3.5 rounded-full rpb-glass border ${style.border} p-2.5 pr-4 ${style.glowShadow} transition-all duration-200 hover:-translate-y-0.5`}
+      >
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none hidden dark:block absolute inset-0 bg-gradient-to-r ${style.cardGradient} opacity-90`}
+        />
+        <div className="relative z-10">
+          <CircularIconBadge iconName={tool.iconName} accent={accent} size="sm" />
         </div>
+        <div className="relative z-10 min-w-0 flex-1">
+          <h3 className="text-sm font-extrabold text-[#071B3D] dark:text-white leading-tight line-clamp-2 group-hover:text-[#0284C7] dark:group-hover:text-[#00F5D4] transition-colors">
+            <Link to={`/${tool.slug}`} className="focus:outline-none after:absolute after:inset-0 after:content-['']">
+              {tool.name}
+            </Link>
+          </h3>
+        </div>
+        {onToggleBookmark && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onToggleBookmark(tool.slug);
+            }}
+            aria-label={bookmarked ? `Remove ${tool.name} from saved` : `Save ${tool.name}`}
+            aria-pressed={bookmarked}
+            className="relative z-20 p-1 text-slate-400 hover:text-[#FFD000] transition-colors shrink-0"
+          >
+            <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-[#FFD000] text-[#FFD000]' : ''}`} />
+          </button>
+        )}
+        <span className="relative z-10 w-8 h-8 rounded-full rpb-btn-gold flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </span>
+      </article>
+    );
+  }
 
-        <h3 className="text-[1.075rem] font-bold tracking-tight text-[#1E293B] dark:text-[#F8FAFC] group-hover:text-[#1E3A8A] dark:group-hover:text-[#60A5FA] transition-colors mb-2 leading-snug">
-          <Link to={`/${tool.slug}`} className="focus:outline-none after:absolute after:inset-0 after:content-['']">
-            {tool.name}
-          </Link>
-        </h3>
+  return (
+    <article
+      className={`group relative flex flex-col items-center text-center rounded-3xl rpb-glass border ${style.border} p-5 ${style.glowShadow} transition-all duration-250 hover:-translate-y-1`}
+    >
+      {onToggleBookmark && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onToggleBookmark(tool.slug);
+          }}
+          aria-label={bookmarked ? `Remove ${tool.name} from saved tools` : `Save ${tool.name}`}
+          aria-pressed={bookmarked}
+          className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center border transition-colors ${
+            bookmarked
+              ? 'bg-[#FFD000]/20 border-[#FFD000] text-[#B45309] dark:text-[#FFD000]'
+              : 'bg-slate-100/80 dark:bg-[#071B3D]/80 border-slate-200 dark:border-white/15 text-slate-500 dark:text-slate-300 hover:border-[#FFD000]'
+          }`}
+        >
+          <Bookmark className={`w-3.5 h-3.5 ${bookmarked ? 'fill-current' : ''}`} />
+        </button>
+      )}
 
-        <p className="text-sm leading-relaxed text-[#475569] dark:text-[#94A3B8] line-clamp-2 mb-5">
-          {tool.shortDescription}
-        </p>
+      <div className="mb-3.5 mt-1">
+        <CircularIconBadge iconName={tool.iconName} accent={accent} size="lg" />
       </div>
 
-      <div className="pt-4 border-t border-[#1E293B]/8 dark:border-[#60A5FA]/12 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3A8A] dark:text-[#60A5FA] whitespace-nowrap">
-          Open Tool
-          <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-        </span>
-        <span className="text-[11px] font-semibold tracking-wider text-[#15803D] dark:text-[#4ADE80] whitespace-nowrap">
-          100% FREE
-        </span>
-      </div>
+      <span className={`text-[10px] font-extrabold tracking-[0.09em] uppercase mb-1.5 ${style.pillText}`}>
+        {tool.categoryShort}
+      </span>
+
+      <h3 className="text-sm sm:text-[15px] font-extrabold text-[#071B3D] dark:text-white leading-snug mb-1.5 group-hover:text-[#0284C7] dark:group-hover:text-[#00F5D4] transition-colors">
+        <Link to={`/${tool.slug}`} className="focus:outline-none after:absolute after:inset-0 after:content-['']">
+          {tool.name}
+        </Link>
+      </h3>
+
+      <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2 mb-4 flex-1">
+        {tool.shortDescription}
+      </p>
+
+      <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#B45309] dark:text-[#FFD000]">
+        Open Tool
+        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+      </span>
     </article>
   );
 }

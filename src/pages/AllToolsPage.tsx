@@ -4,19 +4,33 @@ import { Bookmark, Filter, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEOHead } from '../components/SEOHead';
 import { ToolCard } from '../components/ToolCard';
-import { AdsterraBanner160x300 } from '../components/ads/AdsterraUnits';
+import { AdsterraBanner160x300, AdsterraBanner300x250 } from '../components/ads/AdsterraUnits';
 import { COUNTRIES } from '../data/countries';
 import { SITE_CONFIG, TOOL_CATEGORIES } from '../data/siteConfig';
-import { PROPERTY_TOOLS, TOOL_COUNT, type ToolType } from '../data/toolsData';
+import {
+  PROPERTY_TOOLS,
+  TOOL_COUNT,
+  type PropertyPurpose,
+  type ToolType,
+} from '../data/toolsData';
 import { useBookmarks } from '../hooks/useBookmarks';
 
-type SortMode = 'relevance' | 'alphabetical' | 'recent';
+type SortMode = 'relevance' | 'newest' | 'alphabetical';
 
 const TOOL_TYPE_LABELS: Record<ToolType, string> = {
   calculator: 'Calculator',
   estimator: 'Estimator',
   converter: 'Converter',
   comparison: 'Comparison',
+};
+
+const PURPOSE_LABELS: Record<PropertyPurpose, string> = {
+  buying: 'Buying',
+  selling: 'Selling',
+  renting: 'Renting',
+  investing: 'Investing',
+  building: 'Building',
+  planning: 'Planning',
 };
 
 export function AllToolsPage() {
@@ -28,10 +42,17 @@ export function AllToolsPage() {
   const selectedCategory = searchParams.get('category') ?? 'all';
   const selectedCountry = searchParams.get('country') ?? 'all';
   const selectedType = (searchParams.get('type') ?? 'all') as 'all' | ToolType;
+  const selectedPurpose = (searchParams.get('purpose') ?? 'all') as 'all' | PropertyPurpose;
   const onlyPopular = searchParams.get('popular') === '1';
   const onlyRecent = searchParams.get('recent') === '1';
   const onlySaved = searchParams.get('saved') === '1';
-  const sortMode = (searchParams.get('sort') ?? 'relevance') as SortMode;
+  const rawSort = searchParams.get('sort') ?? 'relevance';
+  const sortMode: SortMode =
+    rawSort === 'alphabetical' || rawSort === 'newest'
+      ? rawSort
+      : rawSort === 'recent'
+      ? 'newest'
+      : 'relevance';
 
   const updateParam = (key: string, value: string | null) => {
     const next = new URLSearchParams(searchParams);
@@ -53,6 +74,7 @@ export function AllToolsPage() {
       if (selectedCategory !== 'all' && tool.categoryId !== selectedCategory) return null;
       if (selectedCountry !== 'all' && !tool.supportedCountries.includes(selectedCountry)) return null;
       if (selectedType !== 'all' && tool.toolType !== selectedType) return null;
+      if (selectedPurpose !== 'all' && tool.propertyPurpose !== selectedPurpose) return null;
       if (onlyPopular && !tool.popular) return null;
       if (onlyRecent && !tool.recentlyAdded) return null;
       if (onlySaved && !bookmarks.includes(tool.slug)) return null;
@@ -66,6 +88,7 @@ export function AllToolsPage() {
           tool.categoryShort,
           catNameMap.get(tool.categoryId) ?? '',
           tool.toolType,
+          tool.propertyPurpose ?? '',
           ...tool.keywords,
           ...tool.supportedCountries,
         ]
@@ -80,59 +103,71 @@ export function AllToolsPage() {
 
     if (sortMode === 'alphabetical') {
       scored.sort((a, b) => a.tool.name.localeCompare(b.tool.name));
-    } else if (sortMode === 'recent') {
+    } else if (sortMode === 'newest') {
       scored.sort((a, b) => b.tool.addedOrder - a.tool.addedOrder);
     } else {
       scored.sort((a, b) => b.score - a.score || a.tool.addedOrder - b.tool.addedOrder);
     }
 
     return scored.map((x) => x.tool);
-  }, [query, selectedCategory, selectedCountry, selectedType, onlyPopular, onlyRecent, onlySaved, sortMode, bookmarks]);
+  }, [
+    query,
+    selectedCategory,
+    selectedCountry,
+    selectedType,
+    selectedPurpose,
+    onlyPopular,
+    onlyRecent,
+    onlySaved,
+    sortMode,
+    bookmarks,
+  ]);
 
   const activeChips: Array<{ key: string; label: string; onRemove: () => void }> = [];
   if (query.trim()) activeChips.push({ key: 'q', label: `Search: "${query.trim()}"`, onRemove: () => updateParam('q', null) });
   if (selectedCategory !== 'all') {
     const cat = TOOL_CATEGORIES.find((c) => c.id === selectedCategory);
-    activeChips.push({ key: 'category', label: cat?.name ?? selectedCategory, onRemove: () => updateParam('category', null) });
+    activeChips.push({ key: 'category', label: cat?.shortName ?? selectedCategory, onRemove: () => updateParam('category', null) });
   }
   if (selectedCountry !== 'all') {
     const c = COUNTRIES.find((x) => x.slug === selectedCountry);
     activeChips.push({ key: 'country', label: `${c?.flag ?? ''} ${c?.shortName ?? selectedCountry}`.trim(), onRemove: () => updateParam('country', null) });
   }
   if (selectedType !== 'all') activeChips.push({ key: 'type', label: `Type: ${TOOL_TYPE_LABELS[selectedType]}`, onRemove: () => updateParam('type', null) });
+  if (selectedPurpose !== 'all') activeChips.push({ key: 'purpose', label: `Purpose: ${PURPOSE_LABELS[selectedPurpose]}`, onRemove: () => updateParam('purpose', null) });
   if (onlyPopular) activeChips.push({ key: 'popular', label: 'Popular', onRemove: () => updateParam('popular', null) });
   if (onlyRecent) activeChips.push({ key: 'recent', label: 'Recently Added', onRemove: () => updateParam('recent', null) });
   if (onlySaved) activeChips.push({ key: 'saved', label: 'Saved', onRemove: () => updateParam('saved', null) });
 
   const filterControls = (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#FFD000]">
             Category
           </span>
           <select
             value={selectedCategory}
             onChange={(e) => updateParam('category', e.target.value)}
-            className="w-full rounded-xl bg-[#F5F7FC] dark:bg-[#0B1220] border border-[#1E293B]/15 dark:border-[#60A5FA]/25 px-3 py-2.5 text-sm font-medium text-[#1E293B] dark:text-[#F1F5F9]"
+            className="w-full rounded-xl bg-white dark:bg-[#020817] border border-slate-200 dark:border-[#00B8FF]/30 px-3 py-2.5 text-sm font-medium text-[#071B3D] dark:text-white"
           >
-            <option value="all">All Categories (5)</option>
+            <option value="all">All Categories ({TOOL_CATEGORIES.length})</option>
             {TOOL_CATEGORIES.map((c) => (
-              <option key={c.id} value={c.id}>{c.name}</option>
+              <option key={c.id} value={c.id}>{c.shortName}</option>
             ))}
           </select>
         </label>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#FFD000]">
             Country
           </span>
           <select
             value={selectedCountry}
             onChange={(e) => updateParam('country', e.target.value)}
-            className="w-full rounded-xl bg-[#F5F7FC] dark:bg-[#0B1220] border border-[#1E293B]/15 dark:border-[#60A5FA]/25 px-3 py-2.5 text-sm font-medium text-[#1E293B] dark:text-[#F1F5F9]"
+            className="w-full rounded-xl bg-white dark:bg-[#020817] border border-slate-200 dark:border-[#00B8FF]/30 px-3 py-2.5 text-sm font-medium text-[#071B3D] dark:text-white"
           >
-            <option value="all">All Countries (10)</option>
+            <option value="all">All Countries ({COUNTRIES.length})</option>
             {COUNTRIES.map((c) => (
               <option key={c.slug} value={c.slug}>{c.flag} {c.name}</option>
             ))}
@@ -140,13 +175,13 @@ export function AllToolsPage() {
         </label>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#FFD000]">
             Tool Type
           </span>
           <select
             value={selectedType}
             onChange={(e) => updateParam('type', e.target.value)}
-            className="w-full rounded-xl bg-[#F5F7FC] dark:bg-[#0B1220] border border-[#1E293B]/15 dark:border-[#60A5FA]/25 px-3 py-2.5 text-sm font-medium text-[#1E293B] dark:text-[#F1F5F9]"
+            className="w-full rounded-xl bg-white dark:bg-[#020817] border border-slate-200 dark:border-[#00B8FF]/30 px-3 py-2.5 text-sm font-medium text-[#071B3D] dark:text-white"
           >
             <option value="all">All Types</option>
             <option value="calculator">Calculator</option>
@@ -157,17 +192,36 @@ export function AllToolsPage() {
         </label>
 
         <label className="block space-y-1">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#FFD000]">
+            Property Purpose
+          </span>
+          <select
+            value={selectedPurpose}
+            onChange={(e) => updateParam('purpose', e.target.value)}
+            className="w-full rounded-xl bg-white dark:bg-[#020817] border border-slate-200 dark:border-[#00B8FF]/30 px-3 py-2.5 text-sm font-medium text-[#071B3D] dark:text-white"
+          >
+            <option value="all">All Purposes</option>
+            <option value="buying">Buying</option>
+            <option value="selling">Selling</option>
+            <option value="renting">Renting</option>
+            <option value="investing">Investing</option>
+            <option value="building">Building</option>
+            <option value="planning">Planning</option>
+          </select>
+        </label>
+
+        <label className="block space-y-1">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#FFD000]">
             Sort By
           </span>
           <select
             value={sortMode}
             onChange={(e) => updateParam('sort', e.target.value === 'relevance' ? null : e.target.value)}
-            className="w-full rounded-xl bg-[#F5F7FC] dark:bg-[#0B1220] border border-[#1E293B]/15 dark:border-[#60A5FA]/25 px-3 py-2.5 text-sm font-medium text-[#1E293B] dark:text-[#F1F5F9]"
+            className="w-full rounded-xl bg-white dark:bg-[#020817] border border-slate-200 dark:border-[#00B8FF]/30 px-3 py-2.5 text-sm font-medium text-[#071B3D] dark:text-white"
           >
             <option value="relevance">Relevance</option>
+            <option value="newest">Newest</option>
             <option value="alphabetical">Alphabetical (A–Z)</option>
-            <option value="recent">Recently Added</option>
           </select>
         </label>
       </div>
@@ -177,10 +231,10 @@ export function AllToolsPage() {
         <button
           type="button"
           onClick={() => updateParam('popular', onlyPopular ? null : '1')}
-          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+          className={`px-4 py-1.5 rounded-full text-xs font-extrabold border transition-all ${
             onlyPopular
-              ? 'bg-[#1E3A8A] text-white border-[#1E3A8A]'
-              : 'bg-white dark:bg-[#0B1220] border-[#1E293B]/15 dark:border-[#60A5FA]/20 text-[#475569] dark:text-[#CBD5E1] hover:border-[#1E3A8A]/40'
+              ? 'bg-[#00B8FF] text-[#020817] border-[#00B8FF]'
+              : 'bg-slate-100 dark:bg-[#071B3D] border-slate-200 dark:border-white/15 text-[#071B3D] dark:text-slate-200 hover:border-[#00B8FF]'
           }`}
         >
           Popular
@@ -188,10 +242,10 @@ export function AllToolsPage() {
         <button
           type="button"
           onClick={() => updateParam('recent', onlyRecent ? null : '1')}
-          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+          className={`px-4 py-1.5 rounded-full text-xs font-extrabold border transition-all ${
             onlyRecent
-              ? 'bg-[#15803D] text-white border-[#15803D]'
-              : 'bg-white dark:bg-[#0B1220] border-[#1E293B]/15 dark:border-[#60A5FA]/20 text-[#475569] dark:text-[#CBD5E1] hover:border-[#15803D]/40'
+              ? 'rpb-btn-emerald border-transparent'
+              : 'bg-slate-100 dark:bg-[#071B3D] border-slate-200 dark:border-white/15 text-[#071B3D] dark:text-slate-200 hover:border-[#00D68F]'
           }`}
         >
           Recently Added
@@ -199,10 +253,10 @@ export function AllToolsPage() {
         <button
           type="button"
           onClick={() => updateParam('saved', onlySaved ? null : '1')}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+          className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold border transition-all ${
             onlySaved
-              ? 'bg-[#D4A017] text-[#172554] border-[#D4A017]'
-              : 'bg-white dark:bg-[#0B1220] border-[#1E293B]/15 dark:border-[#60A5FA]/20 text-[#475569] dark:text-[#CBD5E1] hover:border-[#D4A017]/60'
+              ? 'rpb-btn-gold border-transparent'
+              : 'bg-slate-100 dark:bg-[#071B3D] border-slate-200 dark:border-white/15 text-[#071B3D] dark:text-slate-200 hover:border-[#FFD000]'
           }`}
         >
           <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
@@ -216,7 +270,7 @@ export function AllToolsPage() {
     <>
       <SEOHead
         title={`All ${TOOL_COUNT} Property & Real Estate Calculators — ${SITE_CONFIG.brandName}`}
-        description={`Browse and filter all ${TOOL_COUNT} free online property calculators by country, category, tool type, popularity, and saved bookmarks.`}
+        description={`Browse and filter all ${TOOL_COUNT} free online property calculators across ${TOOL_CATEGORIES.length} categories by country, tool type, property purpose, and saved bookmarks.`}
         canonicalPath="/tools"
       />
 
@@ -225,37 +279,37 @@ export function AllToolsPage() {
 
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-extrabold tracking-[0.08em] uppercase text-[#1E3A8A] dark:text-[#D4A017] mb-1">
+            <p className="text-xs font-extrabold tracking-[0.1em] uppercase text-[#0284C7] dark:text-[#FFD000] mb-1">
               Complete Tool Directory
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172554] dark:text-[#F8FAFC]">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#071B3D] dark:text-white">
               All Property &amp; Real Estate Tools ({TOOL_COUNT})
             </h1>
           </div>
-          <span className="text-sm font-semibold text-[#475569] dark:text-[#CBD5E1]">
-            Showing <strong className="text-[#1E3A8A] dark:text-[#60A5FA]">{filteredTools.length}</strong> of {TOOL_COUNT} tools
+          <span className="text-sm font-bold text-slate-600 dark:text-slate-200">
+            Showing <strong className="text-[#0284C7] dark:text-[#00F5D4]">{filteredTools.length}</strong> of {TOOL_COUNT} tools
           </span>
         </div>
 
         {/* Search & Combined Filter Panel */}
-        <section className="rounded-2xl bg-white dark:bg-[#111C31] border border-[#1E293B]/10 dark:border-[#60A5FA]/15 p-5 space-y-4">
+        <section className="rounded-3xl rpb-glass border border-[#00B8FF]/35 p-5 space-y-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#1E3A8A] dark:text-[#60A5FA] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <Search className="w-4 h-4 text-[#0284C7] dark:text-[#00F5D4] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => updateParam('q', e.target.value || null)}
-                placeholder="Filter by tool name, keyword, category, or country..."
+                placeholder="Search property tools, calculators or categories..."
                 aria-label="Filter property tools"
-                className="w-full rounded-xl bg-[#F5F7FC] dark:bg-[#0B1220] border border-[#1E293B]/15 dark:border-[#60A5FA]/25 pl-10 pr-9 py-2.5 text-sm text-[#1E293B] dark:text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:border-[#1E3A8A] focus:ring-2 focus:ring-[#1E3A8A]/15"
+                className="w-full rounded-full bg-white dark:bg-[#020817] border border-slate-200 dark:border-[#00B8FF]/35 pl-11 pr-10 py-2.5 text-sm text-[#071B3D] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#FFD000]"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => updateParam('q', null)}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#1E293B] dark:hover:text-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -265,7 +319,7 @@ export function AllToolsPage() {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen((prev) => !prev)}
-              className="sm:hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E3A8A] text-white text-sm font-bold"
+              className="sm:hidden inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full rpb-btn-gold text-sm font-extrabold"
             >
               <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
               {mobileFiltersOpen ? 'Hide Filters' : 'Filters'}
@@ -276,10 +330,9 @@ export function AllToolsPage() {
             {filterControls}
           </div>
 
-          {/* Active removable filter chips */}
           {activeChips.length > 0 && (
-            <div className="pt-3 border-t border-[#1E293B]/8 dark:border-[#60A5FA]/12 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] mr-1">
+            <div className="pt-3 border-t border-slate-200/70 dark:border-white/10 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-300 mr-1">
                 <Filter className="w-3.5 h-3.5" aria-hidden="true" />
                 Active:
               </span>
@@ -288,7 +341,7 @@ export function AllToolsPage() {
                   key={chip.key}
                   type="button"
                   onClick={chip.onRemove}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1E3A8A]/[0.08] dark:bg-[#60A5FA]/15 text-xs font-semibold text-[#1E3A8A] dark:text-[#93C5FD] hover:bg-[#1E3A8A]/15"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00B8FF]/15 border border-[#00B8FF]/40 text-xs font-bold text-[#0284C7] dark:text-[#00F5D4] hover:border-[#FFD000]"
                 >
                   <span>{chip.label}</span>
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -297,7 +350,7 @@ export function AllToolsPage() {
               <button
                 type="button"
                 onClick={clearAll}
-                className="text-xs font-bold text-[#B45309] dark:text-[#D4A017] hover:underline ml-1"
+                className="text-xs font-extrabold text-[#B45309] dark:text-[#FFD000] hover:underline ml-1"
               >
                 Clear All
               </button>
@@ -305,37 +358,42 @@ export function AllToolsPage() {
           )}
         </section>
 
-        {/* Results Grid + Desktop Sidebar Ad */}
+        {/* Circular 3D Results Grid + Desktop Sidebar Ad */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
-          <div className="xl:col-span-10">
+          <div className="xl:col-span-10 space-y-8">
             {filteredTools.length === 0 ? (
-              <div className="rounded-2xl bg-white dark:bg-[#111C31] border border-[#1E293B]/10 dark:border-[#60A5FA]/15 p-12 text-center space-y-3">
-                <p className="text-lg font-bold text-[#172554] dark:text-[#F8FAFC]">
+              <div className="rounded-3xl rpb-glass border border-[#00B8FF]/30 p-12 text-center space-y-3">
+                <p className="text-lg font-extrabold text-[#071B3D] dark:text-white">
                   No property tools match your current filters
                 </p>
-                <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   Try removing one or more filters or clearing your search query.
                 </p>
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="mt-2 px-5 py-2.5 rounded-xl bg-[#1E3A8A] text-white text-sm font-bold hover:bg-[#172554]"
+                  className="mt-2 px-6 py-2.5 rounded-full rpb-btn-gold text-sm font-extrabold"
                 >
                   Clear All Filters
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {filteredTools.map((tool) => (
                   <ToolCard
                     key={tool.slug}
                     tool={tool}
+                    variant="circle"
                     bookmarked={isBookmarked(tool.slug)}
                     onToggleBookmark={toggleBookmark}
                   />
                 ))}
               </div>
             )}
+
+            <div className="flex justify-center pt-2">
+              <AdsterraBanner300x250 />
+            </div>
           </div>
 
           <aside className="hidden xl:flex xl:col-span-2 justify-center sticky top-24">

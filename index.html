@@ -5,31 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="monetag" content="2876f7714a17a71547a146afb89a6ede">
     <meta name="594e385dce78d7f256545a64fa4a6be20dc00c6b" content="594e385dce78d7f256545a64fa4a6be20dc00c6b" />
-    <title>RajPropertyBox – Free Online Property &amp; Real Estate Calculators</title>
+    <title>RajPropertyBox – All-in-One Property &amp; Real Estate Tools Platform</title>
     <meta
       name="description"
-      content="36 free international property and real estate calculators for valuation, home loans, mortgages, rental income, land measurement, construction costs, and investment analysis across 10 countries."
+      content="Smart Property Decisions. Powerful Tools. 54 free international real estate calculators across 15 categories and 10 countries for home loans, EMI, investment ROI, rental yield, valuation, land area, and construction costs."
     />
     <meta name="author" content="Raj Singh Sengar" />
     <link rel="canonical" href="https://rajpropertybox.online/" />
-    <meta property="og:title" content="RajPropertyBox – Free Online Property & Real Estate Calculators" />
+    <meta property="og:title" content="RajPropertyBox – All-in-One Property & Real Estate Tools Platform" />
     <meta
       property="og:description"
-      content="Calculate property value, home loan EMI, mortgages, rental yield, land area, construction costs, and investment ROI with 36 free online tools across 10 countries."
+      content="54 free property loan, EMI, investment ROI, rental yield, valuation, land conversion, and construction cost calculators across 15 categories and 10 countries."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rajpropertybox.online/" />
     <meta property="og:site_name" content="RajPropertyBox" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="RajPropertyBox – Free Online Property & Real Estate Calculators" />
+    <meta name="twitter:title" content="RajPropertyBox – All-in-One Property & Real Estate Tools Platform" />
     <meta
       name="twitter:description"
-      content="36 free online property, mortgage, rental income, land measurement, and construction calculators across 10 countries."
+      content="54 free international real estate calculators across 15 categories and 10 countries."
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E3A8A'/%3E%3Cpath d='M14 31L32 16L50 31' stroke='%23D4A017' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M20 27V48H44V27' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M28 48V37H36V48' stroke='%23D4A017' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300B8FF'/%3E%3Cstop offset='50%25' stop-color='%238B35FF'/%3E%3Cstop offset='100%25' stop-color='%23F000D8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23020817' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M13 31L32 14L51 31' stroke='%23FFD000' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M19 28V49H45V28' stroke='%2300B8FF' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M28 49V37H36V49' stroke='%2300F5D4' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,14 +41,18 @@
       (function () {
         try {
           var saved = localStorage.getItem('rpb-theme');
-          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
             document.documentElement.classList.add('dark');
           }
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
       })();
     </script>
   </head>
-  <body class="bg-[#F5F7FC] text-[#1E293B] dark:bg-[#0B1220] dark:text-[#E2E8F0] antialiased selection:bg-[#1E3A8A]/15 selection:text-[#1E3A8A] dark:selection:bg-[#D4A017]/25 dark:selection:text-[#FDE68A]">
+  <body class="bg-[#F2F6FF] text-[#0F172A] dark:bg-[#020817] dark:text-[#FFFFFF] antialiased selection:bg-[#00B8FF]/25 selection:text-[#020817] dark:selection:bg-[#00B8FF]/30 dark:selection:text-[#FFFFFF]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>

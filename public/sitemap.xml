@@ -1,332 +1,531 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core Public Pages -->
   <url>
     <loc>https://rajpropertybox.online/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://rajpropertybox.online/tools</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides</loc>
+    <loc>https://rajpropertybox.online/categories</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-
-  <!-- 8 Property Tool Categories -->
   <url>
-    <loc>https://rajpropertybox.online/category/property-valuation</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajpropertybox.online/countries</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/category/home-loans</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajpropertybox.online/category/home-loan-mortgage/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/category/tax-registration</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajpropertybox.online/category/property-investment/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/category/land-measurement</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajpropertybox.online/category/rental-yield/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/category/construction-cost</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajpropertybox.online/category/property-valuation/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/category/rental-yield</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajpropertybox.online/category/buy-sell-property/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/category/property-investment</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajpropertybox.online/category/property-affordability/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/category/property-comparison</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajpropertybox.online/category/emi-repayment/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
-
-  <!-- 18 Property Calculator Pages -->
   <url>
-    <loc>https://rajpropertybox.online/property-value-calculator</loc>
+    <loc>https://rajpropertybox.online/category/tax-closing-costs/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/category/land-area-converters/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/category/construction-cost/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/category/property-management/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/category/commercial-real-estate/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/category/roi-profit/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/category/property-comparison/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/category/real-estate-planning/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/country/india/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/country/usa/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/country/uk/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/country/canada/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/country/australia/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/country/germany/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/country/france/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/country/uae/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/country/singapore/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/country/japan/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/property-value-estimator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/home-loan-emi-calculator</loc>
+    <loc>https://rajpropertybox.online/price-per-square-foot-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/property-registration-cost-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/stamp-duty-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/property-tax-calculator</loc>
+    <loc>https://rajpropertybox.online/price-per-square-metre-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/rental-yield-calculator</loc>
+    <loc>https://rajpropertybox.online/property-appreciation-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/rental-income-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/carpet-area-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/built-up-area-calculator</loc>
+    <loc>https://rajpropertybox.online/property-depreciation-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/super-built-up-area-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/land-area-converter</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/square-feet-to-square-meter-converter</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/construction-cost-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/house-building-budget-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/property-investment-return-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/real-estate-brokerage-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://rajpropertybox.online/home-renovation-cost-calculator</loc>
+    <loc>https://rajpropertybox.online/property-resale-value-estimator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rajpropertybox.online/property-comparison-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-
-  <!-- 30 Real Estate SEO Articles -->
   <url>
-    <loc>https://rajpropertybox.online/guides/complete-guide-to-buying-property-in-india</loc>
+    <loc>https://rajpropertybox.online/property-investment-roi-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/how-to-calculate-property-value</loc>
+    <loc>https://rajpropertybox.online/home-loan-emi-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/carpet-area-vs-built-up-area-explained</loc>
+    <loc>https://rajpropertybox.online/mortgage-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/built-up-area-vs-super-built-up-area</loc>
+    <loc>https://rajpropertybox.online/home-loan-eligibility-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/square-feet-to-square-metre-conversion-guide</loc>
+    <loc>https://rajpropertybox.online/home-loan-affordability-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/understanding-land-measurement-units-in-india</loc>
+    <loc>https://rajpropertybox.online/home-loan-down-payment-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/what-is-bigha-and-why-does-it-vary-by-state</loc>
+    <loc>https://rajpropertybox.online/loan-interest-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/home-loan-emi-explained</loc>
+    <loc>https://rajpropertybox.online/home-loan-prepayment-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/how-to-calculate-home-loan-interest</loc>
+    <loc>https://rajpropertybox.online/mortgage-amortization-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/stamp-duty-and-property-registration-explained</loc>
+    <loc>https://rajpropertybox.online/rental-yield-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/property-registration-charges-in-india</loc>
+    <loc>https://rajpropertybox.online/rental-income-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/how-property-tax-is-calculated</loc>
+    <loc>https://rajpropertybox.online/net-rental-yield-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/gross-rental-yield-vs-net-rental-yield</loc>
+    <loc>https://rajpropertybox.online/rent-vs-buy-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/how-to-calculate-rental-income</loc>
+    <loc>https://rajpropertybox.online/security-deposit-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/real-estate-investment-return-explained</loc>
+    <loc>https://rajpropertybox.online/rental-property-cash-flow-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/property-investment-risks-for-beginners</loc>
+    <loc>https://rajpropertybox.online/property-vacancy-loss-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/how-to-estimate-house-construction-costs</loc>
+    <loc>https://rajpropertybox.online/property-management-cost-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/house-building-budget-planning-guide</loc>
+    <loc>https://rajpropertybox.online/land-area-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/home-renovation-cost-planning-guide</loc>
+    <loc>https://rajpropertybox.online/plot-area-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/real-estate-brokerage-explained</loc>
+    <loc>https://rajpropertybox.online/square-feet-to-square-metre-converter</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/how-to-compare-two-properties</loc>
+    <loc>https://rajpropertybox.online/acre-to-square-feet-converter</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/important-checks-before-buying-a-house</loc>
+    <loc>https://rajpropertybox.online/construction-cost-estimator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/property-documents-buyers-should-understand</loc>
+    <loc>https://rajpropertybox.online/building-material-cost-estimator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/residential-vs-commercial-property</loc>
+    <loc>https://rajpropertybox.online/paint-quantity-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/how-to-estimate-property-maintenance-costs</loc>
+    <loc>https://rajpropertybox.online/flooring-cost-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/how-to-plan-a-property-purchase-budget</loc>
+    <loc>https://rajpropertybox.online/property-registration-cost-estimator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/common-property-buying-mistakes</loc>
+    <loc>https://rajpropertybox.online/stamp-duty-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/how-to-calculate-price-per-square-foot</loc>
+    <loc>https://rajpropertybox.online/real-estate-investment-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/understanding-rental-property-expenses</loc>
+    <loc>https://rajpropertybox.online/property-break-even-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/guides/complete-guide-to-online-real-estate-calculators</loc>
+    <loc>https://rajpropertybox.online/loan-to-value-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
-
-  <!-- Trust & Legal Pages -->
+  <url>
+    <loc>https://rajpropertybox.online/mortgage-payoff-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/interest-comparison-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/gross-rental-yield-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/capital-gain-estimator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/total-property-purchase-cost-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/closing-cost-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/property-tax-estimator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/acre-to-hectare-converter</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/renovation-cost-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/commercial-property-roi-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/real-estate-commission-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/cash-on-cash-return-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/property-portfolio-planner</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/rental-occupancy-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/property-expense-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/property-equity-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rajpropertybox.online/commercial-cap-rate-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://rajpropertybox.online/about</loc>
-    <changefreq>yearly</changefreq>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://rajpropertybox.online/contact</loc>
-    <changefreq>yearly</changefreq>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://rajpropertybox.online/privacy-policy</loc>
-    <changefreq>yearly</changefreq>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://rajpropertybox.online/terms-and-conditions</loc>
-    <changefreq>yearly</changefreq>
+    <loc>https://rajpropertybox.online/terms</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://rajpropertybox.online/disclaimer</loc>
-    <changefreq>yearly</changefreq>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
 </urlset>

@@ -4,8 +4,12 @@ import { Layout } from './components/Layout';
 import { CountryProvider } from './context/CountryContext';
 import { HomePage } from './pages/HomePage';
 import { AllToolsPage } from './pages/AllToolsPage';
-import { ToolDetailPage } from './pages/ToolDetailPage';
+import { CategoriesPage } from './pages/CategoriesPage';
+import { CategoryDetailPage } from './pages/CategoryDetailPage';
+import { CountriesPage } from './pages/CountriesPage';
 import { CountryPage } from './pages/CountryPage';
+import { SavedToolsPage } from './pages/SavedToolsPage';
+import { ToolDetailPage } from './pages/ToolDetailPage';
 import {
   AboutPage,
   ContactPage,
@@ -42,11 +46,23 @@ export default function App() {
             <Route path="/tools" element={<AllToolsPage />} />
             <Route path="/tools/" element={<AllToolsPage />} />
 
-            {/* 10 Individual Country Pages */}
+            {/* Dedicated Categories & 15 Category Detail Pages */}
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/categories/" element={<CategoriesPage />} />
+            <Route path="/category/:categorySlug" element={<CategoryDetailPage />} />
+            <Route path="/category/:categorySlug/" element={<CategoryDetailPage />} />
+
+            {/* Dedicated Countries Hub & 10 Individual Country Pages */}
+            <Route path="/countries" element={<CountriesPage />} />
+            <Route path="/countries/" element={<CountriesPage />} />
             <Route path="/country/:countrySlug" element={<CountryPage />} />
             <Route path="/country/:countrySlug/" element={<CountryPage />} />
 
-            {/* Exact 36 Canonical Property Tool Pages */}
+            {/* Dedicated Saved Tools Page */}
+            <Route path="/saved" element={<SavedToolsPage />} />
+            <Route path="/saved/" element={<SavedToolsPage />} />
+
+            {/* Exact 54 Canonical Property Tool Pages */}
             {PROPERTY_TOOLS.map((tool) => (
               <Route
                 key={tool.slug}

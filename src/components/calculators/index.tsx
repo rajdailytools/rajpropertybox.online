@@ -45,10 +45,30 @@ import {
   RealEstateInvestmentCalculator,
   StampDutyCalculator,
 } from './TransactionCalculators';
+import {
+  AcreToHectareConverter,
+  CapitalGainEstimator,
+  CashOnCashReturnCalculator,
+  ClosingCostCalculator,
+  CommercialCapRateCalculator,
+  CommercialPropertyRoiCalculator,
+  GrossRentalYieldCalculator,
+  InterestComparisonCalculator,
+  LoanToValueCalculator,
+  MortgagePayoffCalculator,
+  PropertyEquityCalculator,
+  PropertyExpenseCalculator,
+  PropertyPortfolioPlanner,
+  PropertyTaxEstimator,
+  RealEstateCommissionCalculator,
+  RenovationCostCalculator,
+  RentalOccupancyCalculator,
+  TotalPropertyPurchaseCostCalculator,
+} from './ExtendedCalculators';
 
-/** Exact 36 canonical property tool calculators mapped by URL slug */
+/** Exact 54 canonical property tool calculators mapped by URL slug */
 export const CALCULATOR_REGISTRY: Record<string, ComponentType> = {
-  // A. Property Price & Valuation (8)
+  // Original 36
   'property-value-estimator': PropertyValueEstimator,
   'price-per-square-foot-calculator': PricePerSqFtCalculator,
   'price-per-square-metre-calculator': PricePerSqMCalculator,
@@ -57,8 +77,6 @@ export const CALCULATOR_REGISTRY: Record<string, ComponentType> = {
   'property-resale-value-estimator': PropertyResaleValueEstimator,
   'property-comparison-calculator': PropertyComparisonCalculator,
   'property-investment-roi-calculator': PropertyInvestmentRoiCalculator,
-
-  // B. Home Loan & Mortgage (8)
   'home-loan-emi-calculator': HomeLoanEmiCalculator,
   'mortgage-calculator': MortgageCalculator,
   'home-loan-eligibility-calculator': HomeLoanEligibilityCalculator,
@@ -67,8 +85,6 @@ export const CALCULATOR_REGISTRY: Record<string, ComponentType> = {
   'loan-interest-calculator': LoanInterestCalculator,
   'home-loan-prepayment-calculator': HomeLoanPrepaymentCalculator,
   'mortgage-amortization-calculator': MortgageAmortizationCalculator,
-
-  // C. Rental & Property Income (8)
   'rental-yield-calculator': RentalYieldCalculator,
   'rental-income-calculator': RentalIncomeCalculator,
   'net-rental-yield-calculator': NetRentalYieldCalculator,
@@ -77,8 +93,6 @@ export const CALCULATOR_REGISTRY: Record<string, ComponentType> = {
   'rental-property-cash-flow-calculator': RentalPropertyCashFlowCalculator,
   'property-vacancy-loss-calculator': PropertyVacancyLossCalculator,
   'property-management-cost-calculator': PropertyManagementCostCalculator,
-
-  // D. Land & Construction (8)
   'land-area-calculator': LandAreaCalculator,
   'plot-area-calculator': PlotAreaCalculator,
   'square-feet-to-square-metre-converter': SqFtToSqMetreConverter,
@@ -87,10 +101,28 @@ export const CALCULATOR_REGISTRY: Record<string, ComponentType> = {
   'building-material-cost-estimator': BuildingMaterialCostEstimator,
   'paint-quantity-calculator': PaintQuantityCalculator,
   'flooring-cost-calculator': FlooringCostCalculator,
-
-  // E. Property Transaction & Investment (4)
   'property-registration-cost-estimator': PropertyRegistrationCostEstimator,
   'stamp-duty-calculator': StampDutyCalculator,
   'real-estate-investment-calculator': RealEstateInvestmentCalculator,
   'property-break-even-calculator': PropertyBreakEvenCalculator,
+
+  // Added 18
+  'loan-to-value-calculator': LoanToValueCalculator,
+  'mortgage-payoff-calculator': MortgagePayoffCalculator,
+  'interest-comparison-calculator': InterestComparisonCalculator,
+  'gross-rental-yield-calculator': GrossRentalYieldCalculator,
+  'capital-gain-estimator': CapitalGainEstimator,
+  'total-property-purchase-cost-calculator': TotalPropertyPurchaseCostCalculator,
+  'closing-cost-calculator': ClosingCostCalculator,
+  'property-tax-estimator': PropertyTaxEstimator,
+  'acre-to-hectare-converter': AcreToHectareConverter,
+  'renovation-cost-calculator': RenovationCostCalculator,
+  'commercial-property-roi-calculator': CommercialPropertyRoiCalculator,
+  'real-estate-commission-calculator': RealEstateCommissionCalculator,
+  'cash-on-cash-return-calculator': CashOnCashReturnCalculator,
+  'property-portfolio-planner': PropertyPortfolioPlanner,
+  'rental-occupancy-calculator': RentalOccupancyCalculator,
+  'property-expense-calculator': PropertyExpenseCalculator,
+  'property-equity-calculator': PropertyEquityCalculator,
+  'commercial-cap-rate-calculator': CommercialCapRateCalculator,
 };
