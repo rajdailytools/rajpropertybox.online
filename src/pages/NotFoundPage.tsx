@@ -22,8 +22,8 @@ export function NotFoundPage() {
             Page Not Found
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-200 max-w-xl mx-auto">
-            The URL you opened does not match any active property calculator, category, or country
-            hub on {SITE_CONFIG.domainDisplay}.
+            The URL you opened does not match any active property calculator, category, or guide on{' '}
+            {SITE_CONFIG.domainDisplay}.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link

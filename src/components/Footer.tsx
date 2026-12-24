@@ -1,16 +1,13 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Globe2, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Mail, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { COUNTRIES } from '../data/countries';
+import { GUIDE_COUNT } from '../data/guidesData';
 import { SITE_CONFIG, TOOL_CATEGORIES } from '../data/siteConfig';
-import { PROPERTY_TOOLS, TOOL_COUNT } from '../data/toolsData';
+import { TOOL_COUNT } from '../data/toolsData';
 
 export function Footer() {
-  const popularTools = PROPERTY_TOOLS.filter((tool) => tool.popular).slice(0, 7);
-
   return (
     <footer className="relative mt-16 border-t border-slate-200/80 dark:border-[#00B8FF]/25 bg-white/85 dark:bg-[#020817]/92 backdrop-blur-xl">
-      {/* Subtle top neon hairline */}
       <div
         aria-hidden="true"
         className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#00B8FF]/60 to-transparent"
@@ -27,103 +24,56 @@ export function Footer() {
               &ldquo;{SITE_CONFIG.tagline}&rdquo;
             </p>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 max-w-sm">
-              Free, fast, browser-based property, real estate, mortgage, rental income, valuation,
-              land measurement, and construction calculators across {TOOL_CATEGORIES.length}{' '}
-              categories and {COUNTRIES.length} countries.
+              {TOOL_COUNT} free, browser-based property calculators across {TOOL_CATEGORIES.length}{' '}
+              categories plus {GUIDE_COUNT} educational real estate guides.
             </p>
             <div className="space-y-2 pt-1 text-sm">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
                 className="inline-flex items-center gap-2 text-[#071B3D] dark:text-slate-100 hover:text-[#0284C7] dark:hover:text-[#00F5D4] transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#0284C7] dark:text-[#00B8FF]" aria-hidden="true" />
+                <Mail className="w-4 h-4 text-[#0284C7] dark:text-[#00B8FF] shrink-0" aria-hidden="true" />
                 <span className="underline underline-offset-4 break-all">{SITE_CONFIG.email}</span>
               </a>
               <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
                 <ShieldCheck className="w-4 h-4 text-[#D97706] dark:text-[#FFD000] shrink-0" aria-hidden="true" />
                 <span>
-                  Founded &amp; owned by{' '}
-                  <strong className="text-[#071B3D] dark:text-white">{SITE_CONFIG.owner}</strong>
+                  Founded by{' '}
+                  <Link
+                    to="/about-founder/"
+                    className="font-bold text-[#071B3D] dark:text-white hover:text-[#FFD000] hover:underline"
+                  >
+                    {SITE_CONFIG.owner}
+                  </Link>
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Part of the{' '}
-                <a
-                  href={SITE_CONFIG.networkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold text-[#0284C7] dark:text-[#00F5D4] hover:underline"
-                >
-                  {SITE_CONFIG.network}
-                </a>
-              </p>
             </div>
           </div>
 
-          {/* All 15 Categories */}
-          <div className="lg:col-span-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xs font-extrabold tracking-[0.09em] uppercase text-[#0284C7] dark:text-[#FFD000]">
-                All {TOOL_CATEGORIES.length} Categories
-              </h3>
-              <Link
-                to="/categories"
-                className="text-xs font-bold text-[#0284C7] dark:text-[#00F5D4] hover:underline"
-              >
-                View All →
-              </Link>
-            </div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-[13px]">
-              {TOOL_CATEGORIES.map((cat) => (
-                <li key={cat.slug}>
-                  <Link
-                    to={`/category/${cat.slug}/`}
-                    className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4] transition-colors"
-                  >
-                    {cat.shortName}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Popular Tools */}
+          {/* Platform */}
           <div className="lg:col-span-2 space-y-3">
             <h3 className="text-xs font-extrabold tracking-[0.09em] uppercase text-[#0284C7] dark:text-[#FFD000]">
-              Popular Tools
+              Platform
             </h3>
-            <ul className="space-y-2 text-[13px]">
-              {popularTools.map((tool) => (
-                <li key={tool.slug}>
-                  <Link
-                    to={`/${tool.slug}`}
-                    className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4] transition-colors"
-                  >
-                    {tool.name}
-                  </Link>
-                </li>
-              ))}
+            <ul className="space-y-2.5 text-[13px]">
               <li>
-                <Link
-                  to="/tools"
-                  className="inline-flex items-center gap-1 font-bold text-[#0284C7] dark:text-[#00F5D4] hover:underline pt-1"
-                >
-                  All {TOOL_COUNT} Tools
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <Link to="/" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
+                  Home
                 </Link>
               </li>
-            </ul>
-          </div>
-
-          {/* Company & Legal */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-xs font-extrabold tracking-[0.09em] uppercase text-[#0284C7] dark:text-[#FFD000]">
-              Company &amp; Legal
-            </h3>
-            <ul className="space-y-2 text-[13px]">
               <li>
-                <Link to="/countries" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
-                  Countries Hub
+                <Link to="/tools" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
+                  Tools
+                </Link>
+              </li>
+              <li>
+                <Link to="/categories" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
+                  Categories
+                </Link>
+              </li>
+              <li>
+                <Link to="/guides/" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
+                  Guides
                 </Link>
               </li>
               <li>
@@ -131,16 +81,92 @@ export function Footer() {
                   Saved Tools
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          {/* Founder */}
+          <div className="lg:col-span-2 space-y-3">
+            <h3 className="text-xs font-extrabold tracking-[0.09em] uppercase text-[#0284C7] dark:text-[#FFD000]">
+              Founder
+            </h3>
+            <ul className="space-y-2.5 text-[13px]">
               <li>
-                <Link to="/about" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
-                  About Us
+                <Link to="/about/" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
+                  About
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
+                <Link to="/about-founder/" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
+                  About Founder
+                </Link>
+              </li>
+            </ul>
+
+            <h3 className="text-xs font-extrabold tracking-[0.09em] uppercase text-[#0284C7] dark:text-[#FFD000] pt-4">
+              Our Network
+            </h3>
+            <ul className="space-y-2.5 text-[13px]">
+              <li>
+                <a
+                  href={SITE_CONFIG.networkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]"
+                >
+                  RajToolBox Network
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <Link to="/#network" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
+                  Explore All Websites
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="lg:col-span-2 space-y-3">
+            <h3 className="text-xs font-extrabold tracking-[0.09em] uppercase text-[#0284C7] dark:text-[#FFD000]">
+              Contact
+            </h3>
+            <ul className="space-y-2.5 text-[13px]">
+              <li>
+                <Link to="/contact/" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
                   Contact Us
                 </Link>
               </li>
+              <li>
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4] break-all"
+                >
+                  Email
+                </a>
+              </li>
+            </ul>
+
+            <h3 className="text-xs font-extrabold tracking-[0.09em] uppercase text-[#0284C7] dark:text-[#FFD000] pt-4">
+              Parent Network
+            </h3>
+            <p className="text-[13px]">
+              <a
+                href={SITE_CONFIG.networkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#0284C7] dark:text-[#00F5D4] hover:underline break-all"
+              >
+                https://www.rajtoolbox.com/
+              </a>
+            </p>
+          </div>
+
+          {/* Legal */}
+          <div className="lg:col-span-2 space-y-3">
+            <h3 className="text-xs font-extrabold tracking-[0.09em] uppercase text-[#0284C7] dark:text-[#FFD000]">
+              Legal
+            </h3>
+            <ul className="space-y-2.5 text-[13px]">
               <li>
                 <Link to="/privacy-policy" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
                   Privacy Policy
@@ -148,7 +174,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/terms" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
-                  Terms &amp; Conditions
+                  Terms and Conditions
                 </Link>
               </li>
               <li>
@@ -160,35 +186,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* 10 Countries quick bar */}
-        <div className="mt-10 pt-7 border-t border-slate-200/80 dark:border-[#00B8FF]/20">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
-            <Link
-              to="/countries"
-              className="inline-flex items-center gap-1.5 font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#FFD000] hover:underline mr-1"
-            >
-              <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
-              Countries:
-            </Link>
-            {COUNTRIES.map((country) => (
-              <Link
-                key={country.slug}
-                to={`/country/${country.slug}/`}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-[#071B3D]/80 border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-[#00B8FF] hover:text-[#0284C7] dark:hover:text-[#00F5D4] transition-colors"
-              >
-                <span aria-hidden="true">{country.flag}</span>
-                <span>{country.shortName}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-[#00B8FF]/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-          <p>
-            © {new Date().getFullYear()} {SITE_CONFIG.brandName} ({SITE_CONFIG.domainDisplay}). All rights reserved.
+        <div className="mt-10 pt-6 border-t border-slate-200/80 dark:border-[#00B8FF]/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <p className="font-semibold text-center sm:text-left">
+            © 2026 RajPropertyBox. Part of RajToolBox Network. All Rights Reserved.
           </p>
           <p className="text-center sm:text-right">
-            Tools-only property platform • No sign-up required • Local browser calculations
+            No sign-up required • Local browser calculations
           </p>
         </div>
       </div>

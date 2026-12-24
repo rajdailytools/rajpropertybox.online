@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Bookmark, Globe2, Home, LayoutGrid, Wrench } from 'lucide-react';
+import { Bookmark, BookOpen, Home, LayoutGrid, Wrench } from 'lucide-react';
 import { useBookmarks } from '../hooks/useBookmarks';
 
 const NAV_ITEMS = [
@@ -12,10 +12,10 @@ const NAV_ITEMS = [
     match: (p: string) => p.startsWith('/categories') || p.startsWith('/category/'),
   },
   {
-    label: 'Countries',
-    to: '/countries',
-    icon: Globe2,
-    match: (p: string) => p.startsWith('/countries') || p.startsWith('/country/'),
+    label: 'Guides',
+    to: '/guides/',
+    icon: BookOpen,
+    match: (p: string) => p.startsWith('/guides'),
   },
   { label: 'Saved', to: '/saved', icon: Bookmark, match: (p: string) => p.startsWith('/saved') },
 ];

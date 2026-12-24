@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rajpropertybox.online/sitemap.xml
+Sitemap: https://www.rajpropertybox.online/sitemap.xml

@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { SITE_CONFIG, TOOL_CATEGORIES } from '../src/data/siteConfig';
-import { COUNTRIES } from '../src/data/countries';
 import { PROPERTY_TOOLS } from '../src/data/toolsData';
+import { PROPERTY_GUIDES } from '../src/data/guidesData';
 
 interface SitemapEntry {
   loc: string;
@@ -26,16 +26,9 @@ const entries: SitemapEntry[] = [
   { loc: `${BASE}/`, changefreq: 'weekly', priority: '1.0' },
   { loc: `${BASE}/tools`, changefreq: 'weekly', priority: '0.9' },
   { loc: `${BASE}/categories`, changefreq: 'weekly', priority: '0.9' },
-  { loc: `${BASE}/countries`, changefreq: 'weekly', priority: '0.85' },
   // 15 Individual Category Pages (canonical trailing slash)
   ...TOOL_CATEGORIES.map((cat) => ({
     loc: `${BASE}/category/${cat.slug}/`,
-    changefreq: 'weekly' as const,
-    priority: '0.85',
-  })),
-  // 10 Individual Country Pages (canonical trailing slash)
-  ...COUNTRIES.map((country) => ({
-    loc: `${BASE}/country/${country.slug}/`,
     changefreq: 'weekly' as const,
     priority: '0.85',
   })),
@@ -45,9 +38,17 @@ const entries: SitemapEntry[] = [
     changefreq: 'monthly' as const,
     priority: tool.popular ? '0.9' : '0.8',
   })),
-  // Trust & Legal Pages (excludes /saved, /404, search URLs)
-  { loc: `${BASE}/about`, changefreq: 'monthly', priority: '0.5' },
-  { loc: `${BASE}/contact`, changefreq: 'monthly', priority: '0.5' },
+  // Property Guides Hub & All 66 Guide Pages (canonical trailing slash)
+  { loc: `${BASE}/guides/`, changefreq: 'weekly', priority: '0.9' },
+  ...PROPERTY_GUIDES.map((guide) => ({
+    loc: `${BASE}/guides/${guide.slug}/`,
+    changefreq: 'monthly' as const,
+    priority: '0.8',
+  })),
+  // About, Founder, Contact & Legal Pages (excludes /countries, /country/*, /saved, /404, search URLs)
+  { loc: `${BASE}/about/`, changefreq: 'monthly', priority: '0.7' },
+  { loc: `${BASE}/about-founder/`, changefreq: 'monthly', priority: '0.75' },
+  { loc: `${BASE}/contact/`, changefreq: 'monthly', priority: '0.6' },
   { loc: `${BASE}/privacy-policy`, changefreq: 'monthly', priority: '0.4' },
   { loc: `${BASE}/terms`, changefreq: 'monthly', priority: '0.4' },
   { loc: `${BASE}/disclaimer`, changefreq: 'monthly', priority: '0.4' },

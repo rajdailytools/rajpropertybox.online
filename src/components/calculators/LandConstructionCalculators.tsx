@@ -21,8 +21,8 @@ const AREA_TO_SQFT: Record<string, { label: string; factor: number }> = {
   sqyd: { label: 'Square Yards / Gaj', factor: 9 },
   acre: { label: 'Acres', factor: 43560 },
   hectare: { label: 'Hectares', factor: 107639.104167 },
-  bigha_std: { label: 'Bigha (Standard 27,225 sq ft)', factor: 27225 },
-  katha_std: { label: 'Katha (Standard 1,361.25 sq ft)', factor: 1361.25 },
+  bigha_std: { label: 'Bigha (UP Pucca · 27,225 sq ft — varies by state)', factor: 27225 },
+  katha_std: { label: 'Katha (UP/Bihar Pucca · 1,361.25 sq ft — varies by state)', factor: 1361.25 },
 };
 
 /* 1. Land Area Calculator */

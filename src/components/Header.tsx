@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Globe2, Heart, LayoutGrid, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { BookOpen, Heart, LayoutGrid, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { COUNTRIES } from '../data/countries';
+import { GUIDE_CATEGORIES } from '../data/guidesData';
 import { TOOL_CATEGORIES } from '../data/siteConfig';
 import { useBookmarks } from '../hooks/useBookmarks';
 import type { ThemeMode } from '../hooks/useTheme';
@@ -14,11 +14,20 @@ interface HeaderProps {
 }
 
 const DESKTOP_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'Tools', to: '/tools' },
-  { label: 'Categories', to: '/categories' },
-  { label: 'Countries', to: '/countries' },
-  { label: 'About', to: '/about' },
+  { label: 'Home', to: '/', match: (p: string) => p === '/' },
+  { label: 'Tools', to: '/tools', match: (p: string) => p.startsWith('/tools') },
+  {
+    label: 'Categories',
+    to: '/categories',
+    match: (p: string) => p.startsWith('/categories') || p.startsWith('/category/'),
+  },
+  { label: 'Guides', to: '/guides/', match: (p: string) => p.startsWith('/guides') },
+  {
+    label: 'About',
+    to: '/about/',
+    match: (p: string) => p.startsWith('/about'),
+  },
+  { label: 'Saved Tools', to: '/saved', match: (p: string) => p.startsWith('/saved') },
 ];
 
 export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
@@ -64,15 +73,15 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
             </Link>
           </div>
 
-          {/* Center desktop navigation */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6 shrink-0">
+          {/* Center desktop navigation — Exact 6 requested items */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 xl:gap-6 shrink-0">
             {DESKTOP_LINKS.map((item) => {
-              const active =
-                item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to);
+              const active = item.match(location.pathname);
               return (
                 <Link
                   key={item.to}
                   to={item.to}
+                  aria-current={active ? 'page' : undefined}
                   className={`text-sm font-bold whitespace-nowrap transition-colors ${
                     active
                       ? 'text-[#0284C7] dark:text-[#FFD000]'
@@ -90,7 +99,7 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
             <button
               type="button"
               onClick={onOpenSearch}
-              aria-label="Search property tools"
+              aria-label="Search property tools and guides"
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-200 dark:border-[#00B8FF]/30 bg-slate-100/70 dark:bg-[#071B3D]/80 text-[#071B3D] dark:text-white hover:border-[#00B8FF] hover:shadow-[0_0_14px_rgba(0,184,255,0.4)] inline-flex items-center justify-center transition-all shrink-0"
             >
               <Search className="w-[17px] h-[17px]" aria-hidden="true" />
@@ -148,19 +157,20 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
               </button>
             </div>
 
-            <div className="p-4 space-y-6">
+            <div className="p-4 space-y-6 pb-8">
               <div className="space-y-1">
                 <p className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-[#0284C7] dark:text-[#FFD000] px-3 mb-2">
                   Platform
                 </p>
                 {[
                   { label: 'Home', to: '/' },
-                  { label: 'All Property Tools', to: '/tools' },
-                  { label: 'All 15 Categories', to: '/categories' },
-                  { label: 'Countries (10)', to: '/countries' },
+                  { label: 'Tools', to: '/tools' },
+                  { label: 'Categories', to: '/categories' },
+                  { label: 'Guides', to: '/guides/' },
+                  { label: 'About', to: '/about/' },
+                  { label: 'About Founder', to: '/about-founder/' },
+                  { label: 'Contact', to: '/contact/' },
                   { label: `Saved Tools (${bookmarks.length})`, to: '/saved' },
-                  { label: 'About Us', to: '/about' },
-                  { label: 'Contact Us', to: '/contact' },
                 ].map((item) => (
                   <Link
                     key={item.to}
@@ -168,6 +178,22 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
                     className="block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] dark:text-white hover:bg-[#00B8FF]/12 hover:text-[#0284C7] dark:hover:text-[#00F5D4]"
                   >
                     {item.label}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="space-y-1">
+                <p className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-[0.08em] uppercase text-[#0284C7] dark:text-[#FFD000] px-3 mb-2">
+                  <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                  Property Guide Topics
+                </p>
+                {GUIDE_CATEGORIES.map((gc) => (
+                  <Link
+                    key={gc.id}
+                    to={`/guides/?topic=${gc.id}`}
+                    className="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-[#00D68F]/12 hover:text-[#0284C7] dark:hover:text-[#00F5D4]"
+                  >
+                    {gc.name}
                   </Link>
                 ))}
               </div>
@@ -186,25 +212,6 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
                     {cat.name}
                   </Link>
                 ))}
-              </div>
-
-              <div className="space-y-2 pb-6">
-                <p className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-[0.08em] uppercase text-[#0284C7] dark:text-[#FFD000] px-3">
-                  <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  Countries (10)
-                </p>
-                <div className="grid grid-cols-2 gap-1.5 px-1">
-                  {COUNTRIES.map((c) => (
-                    <Link
-                      key={c.slug}
-                      to={`/country/${c.slug}/`}
-                      className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#0F172A] dark:text-white bg-slate-100 dark:bg-[#071B3D]/80 border border-slate-200 dark:border-[#00B8FF]/20 hover:border-[#00B8FF]"
-                    >
-                      <span aria-hidden="true">{c.flag}</span>
-                      <span className="truncate">{c.shortName}</span>
-                    </Link>
-                  ))}
-                </div>
               </div>
             </div>
           </aside>

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Globe2, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { PROPERTY_TOOLS, getToolsByCategory } from '../data/toolsData';
-import { COUNTRIES } from '../data/countries';
+import { GUIDE_CATEGORIES, PROPERTY_GUIDES } from '../data/guidesData';
 import { TOOL_CATEGORIES, type NeonAccent } from '../data/siteConfig';
 import { CircularIconBadge } from './CircularIconBadge';
 
@@ -16,22 +16,21 @@ const SUGGESTED_SEARCHES = [
   'Home Loan EMI',
   'Rental Yield',
   'Stamp Duty',
-  'Cap Rate',
-  'LTV Ratio',
+  'Carpet Area',
+  'RERA Basics',
   'Acre to Hectare',
-  'Renovation Cost',
+  'Encumbrance Certificate',
 ];
 
 interface SearchResultItem {
   id: string;
-  kind: 'tool' | 'category' | 'country';
+  kind: 'tool' | 'category' | 'guide';
   title: string;
   subtitle: string;
   badge: string;
   to: string;
   iconName?: string;
   accent?: NeonAccent;
-  flag?: string;
 }
 
 export function SearchModal({ open, onClose }: SearchModalProps) {
@@ -87,22 +86,25 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         accent: cat.accent,
       }));
 
-    const matchedCountries: SearchResultItem[] = COUNTRIES.filter((c) => {
-      const haystack = [c.name, c.shortName, c.currency, c.currencyLabel, ...c.keywords]
-        .join(' ')
-        .toLowerCase();
+    const matchedGuides: SearchResultItem[] = PROPERTY_GUIDES.filter((g) => {
+      const gc = GUIDE_CATEGORIES.find((c) => c.id === g.categoryId);
+      const haystack = [g.title, g.intro, gc?.name ?? ''].join(' ').toLowerCase();
       return terms.every((term) => haystack.includes(term));
     })
-      .slice(0, 3)
-      .map((c) => ({
-        id: `country-${c.slug}`,
-        kind: 'country' as const,
-        title: `${c.name} Property Tools`,
-        subtitle: `Default currency ${c.currencyLabel} • ${c.defaultAreaUnit === 'sqm' ? 'Metric (sq m)' : 'sq ft'}`,
-        badge: 'COUNTRY',
-        to: `/country/${c.slug}/`,
-        flag: c.flag,
-      }));
+      .slice(0, 4)
+      .map((g) => {
+        const gc = GUIDE_CATEGORIES.find((c) => c.id === g.categoryId);
+        return {
+          id: `guide-${g.slug}`,
+          kind: 'guide' as const,
+          title: g.title,
+          subtitle: g.intro,
+          badge: 'GUIDE',
+          to: `/guides/${g.slug}/`,
+          iconName: gc?.iconName ?? 'BookOpen',
+          accent: gc?.accent ?? 'emerald',
+        };
+      });
 
     const matchedTools: SearchResultItem[] = PROPERTY_TOOLS.map((tool) => {
       const catName = categoryNameMap.get(tool.categoryId) ?? '';
@@ -134,7 +136,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     })
       .filter((item): item is { tool: (typeof PROPERTY_TOOLS)[number]; score: number } => item !== null)
       .sort((a, b) => b.score - a.score)
-      .slice(0, 9)
+      .slice(0, 8)
       .map(({ tool }) => ({
         id: `tool-${tool.slug}`,
         kind: 'tool' as const,
@@ -146,7 +148,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         accent: tool.accent ?? 'blue',
       }));
 
-    return [...matchedCategories, ...matchedCountries, ...matchedTools];
+    return [...matchedCategories, ...matchedTools, ...matchedGuides];
   }, [query]);
 
   useEffect(() => {
@@ -182,7 +184,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       className="fixed inset-0 z-50 flex items-start justify-center pt-10 sm:pt-20 px-3 sm:px-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Global property tool search"
+      aria-label="Global property tool and guide search"
     >
       <div className="fixed inset-0 bg-[#020817]/75 backdrop-blur-sm" onClick={onClose} />
 
@@ -194,8 +196,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search property tools, calculators, categories, or countries..."
-            aria-label="Search property tools, calculators, categories, or countries"
+            placeholder="Search calculators, categories, or property guides..."
+            aria-label="Search calculators, categories, or property guides"
             className="w-full bg-transparent text-sm sm:text-base text-[#071B3D] dark:text-white placeholder:text-slate-400 focus:outline-none"
           />
           {query && (
@@ -218,7 +220,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           </button>
         </div>
 
-        {/* Quick suggestions */}
         {!query && (
           <div className="px-4 sm:px-5 py-3 border-b border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-[#020817]/60">
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#FFD000] mb-2">
@@ -247,10 +248,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           {results.length === 0 ? (
             <div className="px-5 py-10 text-center space-y-2">
               <p className="text-sm font-bold text-[#071B3D] dark:text-white">
-                No tools, categories, or countries found for &ldquo;{query}&rdquo;
+                No tools, categories, or guides found for &ldquo;{query}&rdquo;
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Try searching for EMI, mortgage, yield, cap rate, stamp duty, land area, renovation, or a country name.
+                Try searching for EMI, mortgage, yield, cap rate, stamp duty, carpet area, RERA, or land units.
               </p>
             </div>
           ) : (
@@ -272,17 +273,11 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                           : 'hover:bg-slate-100 dark:hover:bg-white/5'
                       }`}
                     >
-                      {item.kind === 'country' ? (
-                        <span className="w-12 h-12 rounded-full bg-gradient-to-br from-[#00B8FF]/30 to-[#071B3D] border border-[#00B8FF]/50 flex items-center justify-center shrink-0 text-xl">
-                          {item.flag ?? <Globe2 className="w-5 h-5 text-[#00F5D4]" />}
-                        </span>
-                      ) : (
-                        <CircularIconBadge
-                          iconName={item.iconName ?? 'Calculator'}
-                          accent={item.accent ?? 'blue'}
-                          size="sm"
-                        />
-                      )}
+                      <CircularIconBadge
+                        iconName={item.iconName ?? 'Calculator'}
+                        accent={item.accent ?? 'blue'}
+                        size="sm"
+                      />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-extrabold text-[#071B3D] dark:text-white truncate">
@@ -306,7 +301,16 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         </div>
 
         <div className="px-4 sm:px-5 py-2.5 border-t border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-[#020817]/60 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-          <span className="hidden sm:inline">Use ↑ ↓ arrows and Enter to open</span>
+          <button
+            type="button"
+            onClick={() => {
+              navigate(query ? `/guides/?q=${encodeURIComponent(query)}` : '/guides/');
+              onClose();
+            }}
+            className="font-bold text-[#059669] dark:text-[#00F5D4] hover:underline"
+          >
+            Search Guides →
+          </button>
           <button
             type="button"
             onClick={() => {

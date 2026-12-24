@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  Globe2,
+  BookOpen,
   Home,
   Layers,
   Search,
@@ -17,10 +17,12 @@ import {
 import { Hero3DVisual } from '../components/Hero3DVisual';
 import { CategoryCarousel } from '../components/CategoryCarousel';
 import { CircularIconBadge } from '../components/CircularIconBadge';
+import { NetworkSection } from '../components/NetworkSection';
 import { ToolCard } from '../components/ToolCard';
 import { SEOHead } from '../components/SEOHead';
 import { AdsterraBanner300x250, AdsterraNativeBanner } from '../components/ads/AdsterraUnits';
 import { COUNTRIES } from '../data/countries';
+import { GUIDE_CATEGORIES, GUIDE_COUNT, PROPERTY_GUIDES } from '../data/guidesData';
 import {
   NEON_ACCENT_STYLES,
   QUICK_SHORTCUT_CATEGORIES,
@@ -34,16 +36,14 @@ import {
   type ToolType,
 } from '../data/toolsData';
 import { useBookmarks } from '../hooks/useBookmarks';
-import { useCountry } from '../context/CountryContext';
 
 type SortMode = 'relevance' | 'newest' | 'alphabetical';
 
 export function HomePage() {
   const navigate = useNavigate();
   const { isBookmarked, toggleBookmark } = useBookmarks();
-  const { selectedCountry } = useCountry();
 
-  // Main Search & Combined Filter state (Section 4)
+  // Main Search & Combined Filter state (keeps country/region filter inside tool filtering!)
   const [query, setQuery] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [filterCategory, setFilterCategory] = useState('all');
@@ -164,14 +164,14 @@ export function HomePage() {
   return (
     <>
       <SEOHead
-        title={`${SITE_CONFIG.brandName} — ${TOOL_COUNT} Free Property & Real Estate Calculators`}
-        description={`Calculate home loan EMI, mortgage payments, rental yield, property valuation, ROI, land area, and construction costs with ${TOOL_COUNT} free tools across ${TOOL_CATEGORIES.length} categories and ${COUNTRIES.length} countries.`}
+        title={`${SITE_CONFIG.brandName} — ${TOOL_COUNT} Property Calculators & ${GUIDE_COUNT} Guides`}
+        description={`Calculate home loan EMI, mortgage payments, rental yield, property valuation, ROI, land area, and construction costs with ${TOOL_COUNT} free tools and ${GUIDE_COUNT} educational property guides.`}
         canonicalPath="/"
         schemas={schemas}
       />
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-10 sm:space-y-14 overflow-x-clip">
-        {/* SECTION 2: Hero Section */}
+        {/* Hero Section */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center pt-1">
           <div className="lg:col-span-6 space-y-4 sm:space-y-5 text-center lg:text-left">
             <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.12em] uppercase text-[#0284C7] dark:text-[#00F5D4]">
@@ -184,9 +184,8 @@ export function HomePage() {
               </span>
             </h1>
             <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-slate-600 dark:text-slate-200 max-w-xl mx-auto lg:mx-0">
-              Property Loan, EMI, Investment, Rental Yield, Valuation and {TOOL_COUNT} Free Real
-              Estate Calculators across {TOOL_CATEGORIES.length} categories and {COUNTRIES.length}{' '}
-              countries.
+              Property Loan, EMI, Investment, Rental Yield, Valuation, Land Measurement and{' '}
+              {TOOL_COUNT} Free Real Estate Calculators plus {GUIDE_COUNT} Educational Guides.
             </p>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
               <Link
@@ -197,10 +196,11 @@ export function HomePage() {
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
               </Link>
               <Link
-                to="/categories"
+                to="/guides/"
                 className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full rpb-glass border border-[#00B8FF]/50 text-[#071B3D] dark:text-white text-sm font-bold hover:border-[#FFD000] transition-colors"
               >
-                Browse {TOOL_CATEGORIES.length} Categories
+                <BookOpen className="w-4 h-4" aria-hidden="true" />
+                Read Property Guides
               </Link>
             </div>
           </div>
@@ -210,7 +210,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 3: Four Quick Category Shortcuts */}
+        {/* Four Quick Category Shortcuts */}
         <section aria-label="Quick category shortcuts" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {QUICK_SHORTCUT_CATEGORIES.map((sc) => {
             const style = NEON_ACCENT_STYLES[sc.accent];
@@ -232,7 +232,7 @@ export function HomePage() {
           })}
         </section>
 
-        {/* SECTION 4: Main Search and Filter */}
+        {/* Main Search and Filter */}
         <section aria-label="Search and filter property tools" className="space-y-4">
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="relative flex-1 min-w-0">
@@ -265,7 +265,6 @@ export function HomePage() {
                 )}
               </div>
 
-              {/* Instant Autocomplete Dropdown */}
               {showSuggestions && autocompleteItems.length > 0 && (
                 <div className="absolute left-0 right-0 top-full mt-2 z-30 rounded-2xl bg-white dark:bg-[#06132B] border border-[#00B8FF]/40 shadow-[0_18px_40px_rgba(2,8,23,0.55)] overflow-hidden p-1.5">
                   {autocompleteItems.map((item) => (
@@ -306,20 +305,19 @@ export function HomePage() {
             </button>
           </div>
 
-          {/* Combined Filter Drawer */}
           {filtersOpen && (
             <div className="rounded-3xl rpb-glass border border-[#00B8FF]/35 p-4 sm:p-5 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <label className="block space-y-1">
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0284C7] dark:text-[#FFD000]">
-                    Country
+                    Region
                   </span>
                   <select
                     value={filterCountry}
                     onChange={(e) => setFilterCountry(e.target.value)}
                     className="w-full rounded-xl bg-white dark:bg-[#020817] border border-slate-200 dark:border-[#00B8FF]/30 px-3 py-2 text-sm text-[#071B3D] dark:text-white"
                   >
-                    <option value="all">All Countries (10)</option>
+                    <option value="all">All Regions</option>
                     {COUNTRIES.map((c) => (
                       <option key={c.slug} value={c.slug}>
                         {c.flag} {c.name}
@@ -416,7 +414,6 @@ export function HomePage() {
             </div>
           )}
 
-          {/* Real-time filtered results directly below search */}
           {hasActiveFilter && (
             <div className="space-y-4 pt-1">
               <div className="flex items-center justify-between gap-3">
@@ -467,7 +464,7 @@ export function HomePage() {
           )}
         </section>
 
-        {/* SECTION 5: Popular Property Tool Categories (Circular Animated Carousel) */}
+        {/* Popular Property Tool Categories (Circular Animated Carousel) */}
         <section aria-label="Popular property tool categories" className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -490,55 +487,52 @@ export function HomePage() {
           <CategoryCarousel />
         </section>
 
-        {/* SECTION 6: Explore Property Tools by Country (10 cards) */}
-        <section id="countries" aria-label="Explore property tools by country" className="space-y-4">
+        {/* Explore Property Guides (Replaces standalone Countries browsing section) */}
+        <section aria-label="Explore property guides" className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <Globe2 className="w-6 h-6 text-[#0284C7] dark:text-[#00B8FF] shrink-0" aria-hidden="true" />
+              <BookOpen className="w-6 h-6 text-[#0284C7] dark:text-[#00F5D4] shrink-0" aria-hidden="true" />
               <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-[#071B3D] dark:text-white truncate">
-                Explore Property Tools by Country
+                Explore Property Guides ({GUIDE_COUNT})
               </h2>
             </div>
             <Link
-              to="/countries"
+              to="/guides/"
               className="shrink-0 text-xs sm:text-sm font-extrabold text-[#B45309] dark:text-[#FFD000] hover:underline inline-flex items-center gap-1"
             >
-              View All
+              View All Guides
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 sm:gap-3">
-            {COUNTRIES.map((country) => {
-              const active = selectedCountry?.slug === country.slug;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {GUIDE_CATEGORIES.map((gc) => {
+              const style = NEON_ACCENT_STYLES[gc.accent];
+              const count = PROPERTY_GUIDES.filter((g) => g.categoryId === gc.id).length;
               return (
                 <Link
-                  key={country.slug}
-                  to={`/country/${country.slug}/`}
-                  className={`group flex flex-col items-center justify-center text-center gap-1.5 rounded-2xl rpb-glass border py-3 px-2 transition-all duration-200 hover:-translate-y-0.5 ${
-                    active
-                      ? 'border-[#FFD000] shadow-[0_0_20px_rgba(255,208,0,0.4)]'
-                      : 'border-slate-200/90 dark:border-white/15 hover:border-[#00B8FF] hover:shadow-[0_0_18px_rgba(0,184,255,0.3)]'
-                  }`}
+                  key={gc.id}
+                  to={`/guides/?topic=${gc.id}`}
+                  className={`group flex items-center gap-3.5 rounded-2xl rpb-glass border ${style.border} p-4 ${style.glowShadow} transition-all duration-200 hover:-translate-y-0.5`}
                 >
-                  <span
-                    className="w-11 h-11 rounded-full bg-slate-100 dark:bg-[#071B3D] border border-slate-200 dark:border-white/20 flex items-center justify-center text-2xl transition-transform group-hover:scale-110"
-                    aria-hidden="true"
-                  >
-                    {country.flag}
-                  </span>
-                  <span className="text-xs font-extrabold text-[#071B3D] dark:text-white leading-tight">
-                    {country.shortName}
-                  </span>
+                  <CircularIconBadge iconName={gc.iconName} accent={gc.accent} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-extrabold text-[#071B3D] dark:text-white leading-snug truncate group-hover:text-[#0284C7] dark:group-hover:text-[#00F5D4]">
+                      {gc.shortName} Guides
+                    </h3>
+                    <p className="text-[11px] font-bold text-[#B45309] dark:text-[#FFD000]">
+                      {count} Articles
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#FFD000] shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
               );
             })}
           </div>
         </section>
 
-        {/* SECTIONS 7 & 8: Promotional Panels */}
+        {/* Promotional Panels */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {/* Section 7: Property Purchase Planning */}
           <div className="group relative overflow-hidden rounded-3xl rpb-glass border border-[#8B35FF]/60 shadow-[0_0_30px_rgba(139,53,255,0.22)] p-5 sm:p-7 flex flex-col sm:flex-row items-center gap-5">
             <img
               src={SITE_CONFIG.images.heroVilla}
@@ -563,7 +557,6 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Section 8: Real Estate Investment */}
           <div className="group relative overflow-hidden rounded-3xl rpb-glass border border-[#00D68F]/60 shadow-[0_0_30px_rgba(0,214,143,0.22)] p-5 sm:p-7 flex flex-col sm:flex-row items-center gap-5">
             <img
               src={SITE_CONFIG.images.apartmentExterior}
@@ -589,7 +582,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 9: Platform Benefits Strip (5 items, accurate real tool count) */}
+        {/* Platform Benefits Strip */}
         <section
           aria-label="Platform benefits"
           className="rounded-3xl rpb-glass border border-[#00B8FF]/35 px-4 py-5 sm:px-6 sm:py-6"
@@ -599,8 +592,8 @@ export function HomePage() {
               { icon: Zap, label: `${TOOL_COUNT} Real Tools`, sub: 'No fakes or stubs', color: 'text-[#FFD000]' },
               { icon: ShieldCheck, label: 'Accurate & Easy', sub: 'Local browser math', color: 'text-[#00D68F]' },
               { icon: Layers, label: `${TOOL_CATEGORIES.length} Categories`, sub: 'Complete lifecycle', color: 'text-[#C084FC]' },
+              { icon: BookOpen, label: `${GUIDE_COUNT} Guides`, sub: 'Practical education', color: 'text-[#00B8FF]' },
               { icon: Users, label: 'Buyers & Investors', sub: 'Personal & business', color: 'text-[#F59E0B]' },
-              { icon: Globe2, label: 'Global Support', sub: '10 countries • 9 FX', color: 'text-[#00B8FF]' },
             ].map((b) => {
               const Icon = b.icon;
               return (
@@ -620,7 +613,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 10: Featured Property Tools (pill variant) */}
+        {/* Featured Property Tools */}
         <section aria-label="Featured property tools" className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -650,7 +643,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 11: Popular Tools (circle variant) */}
+        {/* Popular Tools */}
         <section aria-label="Popular property tools" className="space-y-5">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-[#071B3D] dark:text-white">
@@ -677,7 +670,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 12: Recently Added Tools (circle variant) */}
+        {/* Recently Added Tools */}
         <section aria-label="Recently added property tools" className="space-y-5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -707,7 +700,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 13: Related Tools and Categories */}
+        {/* All 15 Categories */}
         <section aria-label="Browse all categories" className="rounded-3xl rpb-glass border border-[#00B8FF]/30 p-5 sm:p-7 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
@@ -749,7 +742,10 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Lower-page designated ad slots — safely clear of hero, search, categories, controls, and bottom nav */}
+        {/* Explore the RajToolBox Network (All 26 Websites) */}
+        <NetworkSection id="network" />
+
+        {/* Lower-page designated ad slots */}
         <section aria-label="Sponsored content" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2">
           <div className="lg:col-span-8">
             <AdsterraNativeBanner />

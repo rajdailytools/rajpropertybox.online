@@ -6,13 +6,14 @@ import { HomePage } from './pages/HomePage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryDetailPage } from './pages/CategoryDetailPage';
-import { CountriesPage } from './pages/CountriesPage';
-import { CountryPage } from './pages/CountryPage';
+import { GuidesPage } from './pages/GuidesPage';
+import { GuideDetailPage } from './pages/GuideDetailPage';
+import { AboutPage } from './pages/AboutPage';
+import { FounderPage } from './pages/FounderPage';
+import { ContactPage } from './pages/ContactPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import {
-  AboutPage,
-  ContactPage,
   DisclaimerPage,
   PrivacyPolicyPage,
   TermsPage,
@@ -52,11 +53,11 @@ export default function App() {
             <Route path="/category/:categorySlug" element={<CategoryDetailPage />} />
             <Route path="/category/:categorySlug/" element={<CategoryDetailPage />} />
 
-            {/* Dedicated Countries Hub & 10 Individual Country Pages */}
-            <Route path="/countries" element={<CountriesPage />} />
-            <Route path="/countries/" element={<CountriesPage />} />
-            <Route path="/country/:countrySlug" element={<CountryPage />} />
-            <Route path="/country/:countrySlug/" element={<CountryPage />} />
+            {/* Dedicated Property Guides Hub & 66 Guide Detail Pages */}
+            <Route path="/guides" element={<GuidesPage />} />
+            <Route path="/guides/" element={<GuidesPage />} />
+            <Route path="/guides/:guideSlug" element={<GuideDetailPage />} />
+            <Route path="/guides/:guideSlug/" element={<GuideDetailPage />} />
 
             {/* Dedicated Saved Tools Page */}
             <Route path="/saved" element={<SavedToolsPage />} />
@@ -80,9 +81,13 @@ export default function App() {
               />
             ))}
 
-            {/* Trust & Legal Pages */}
+            {/* About, Founder, Contact & Legal Pages */}
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/about/" element={<AboutPage />} />
+            <Route path="/about-founder" element={<FounderPage />} />
+            <Route path="/about-founder/" element={<FounderPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/contact/" element={<ContactPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/disclaimer" element={<DisclaimerPage />} />
