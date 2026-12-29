@@ -161,17 +161,6 @@ export function ContactPage() {
                   {SITE_CONFIG.owner}
                 </Link>
               </p>
-              <p>
-                <strong className="text-[#071B3D] dark:text-white">Network:</strong>{' '}
-                <a
-                  href={SITE_CONFIG.networkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#0284C7] dark:text-[#00F5D4] hover:underline"
-                >
-                  {SITE_CONFIG.network}
-                </a>
-              </p>
               <p className="pt-1 leading-relaxed">
                 Note: We cannot provide individualized legal, tax, mortgage underwriting, or
                 investment advice by email.

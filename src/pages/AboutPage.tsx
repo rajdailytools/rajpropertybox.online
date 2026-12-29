@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Calculator, Globe2, Info, ShieldCheck, UserRound } from 'lucide-react';
+import { ArrowRight, BookOpen, Calculator, Info, ShieldCheck, UserRound } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { NetworkSection } from '../components/NetworkSection';
 import { SEOHead } from '../components/SEOHead';
 import { GUIDE_COUNT } from '../data/guidesData';
 import { SITE_CONFIG, TOOL_CATEGORIES } from '../data/siteConfig';
@@ -13,7 +12,7 @@ export function AboutPage() {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
       name: `About ${SITE_CONFIG.brandName}`,
-      description: `Learn about ${SITE_CONFIG.brandName}, its mission, transparent property calculators, educational guides, and role within the ${SITE_CONFIG.network}.`,
+      description: `Learn about ${SITE_CONFIG.brandName}, its mission, transparent property calculators, and educational guides.`,
       url: `${SITE_CONFIG.domain}/about/`,
     },
     {
@@ -26,11 +25,6 @@ export function AboutPage() {
         '@type': 'Person',
         name: SITE_CONFIG.owner,
         url: `${SITE_CONFIG.domain}/about-founder/`,
-      },
-      parentOrganization: {
-        '@type': 'Organization',
-        name: SITE_CONFIG.network,
-        url: SITE_CONFIG.networkUrl,
       },
     },
     {
@@ -47,7 +41,7 @@ export function AboutPage() {
     <>
       <SEOHead
         title={`About ${SITE_CONFIG.brandName} — Property Tools & Educational Guides`}
-        description={`Discover what ${SITE_CONFIG.brandName} is, our mission for transparent property calculations, ${TOOL_COUNT} free tools, ${GUIDE_COUNT} guides, and our role inside the ${SITE_CONFIG.network}.`}
+        description={`Discover what ${SITE_CONFIG.brandName} is, our mission for transparent property calculations, ${TOOL_COUNT} free tools, and ${GUIDE_COUNT} educational guides.`}
         canonicalPath="/about/"
         schemas={schemas}
       />
@@ -126,29 +120,20 @@ export function AboutPage() {
 
           <section className="space-y-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-200 max-w-4xl">
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#071B3D] dark:text-white flex items-center gap-2">
-              <Globe2 className="w-5 h-5 text-[#0284C7] dark:text-[#00B8FF]" aria-hidden="true" />
-              Part of the RajToolBox Network
+              <UserRound className="w-5 h-5 text-[#0284C7] dark:text-[#00B8FF]" aria-hidden="true" />
+              Independent Property Platform
             </h2>
             <p>
-              {SITE_CONFIG.brandName} operates within the{' '}
-              <a
-                href={SITE_CONFIG.networkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-[#0284C7] dark:text-[#00F5D4] hover:underline"
-              >
-                {SITE_CONFIG.network}
-              </a>
-              , founded by{' '}
+              {SITE_CONFIG.brandName} operates as an independent real estate tools and educational
+              resource platform, founded by{' '}
               <Link
                 to="/about-founder/"
                 className="font-bold text-[#0284C7] dark:text-[#FFD000] hover:underline"
               >
                 {SITE_CONFIG.owner}
               </Link>{' '}
-              ({SITE_CONFIG.founderQualification}). The network brings together focused,
-              practical web platforms designed to keep everyday calculations and reference guides
-              fast and accessible.
+              ({SITE_CONFIG.founderQualification}). The platform is focused solely on keeping
+              everyday property calculations and reference guides fast, clear, and accessible.
             </p>
           </section>
 
@@ -188,8 +173,6 @@ export function AboutPage() {
             </Link>
           </div>
         </article>
-
-        <NetworkSection />
       </div>
     </>
   );

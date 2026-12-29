@@ -14,7 +14,6 @@ import {
 } from '../data/siteConfig';
 import { getToolsByCategory } from '../data/toolsData';
 import { useBookmarks } from '../hooks/useBookmarks';
-import { AdsterraBanner300x250 } from '../components/ads/AdsterraUnits';
 
 export function CategoryDetailPage() {
   const { categorySlug = '' } = useParams<{ categorySlug: string }>();
@@ -185,11 +184,6 @@ export function CategoryDetailPage() {
             ))}
           </div>
         </section>
-
-        {/* Lower-page ad slot safely clear of controls and bottom nav */}
-        <div className="flex justify-center pt-2">
-          <AdsterraBanner300x250 />
-        </div>
       </div>
     </>
   );

@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Globe2, GraduationCap, Mail, UserRound } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { NetworkSection } from '../components/NetworkSection';
 import { SEOHead } from '../components/SEOHead';
 import { SITE_CONFIG } from '../data/siteConfig';
-import { RAJTOOLBOX_NETWORK_SITES } from '../data/networkSites';
 
 /**
  * Dedicated Founder Profile Page (/about-founder/).
@@ -22,7 +20,7 @@ export function FounderPage() {
       name: SITE_CONFIG.owner,
       jobTitle: SITE_CONFIG.founderRole,
       description:
-        'Raj Singh Sengar is a B.Sc. Physics graduate and founder of RajToolBox Network, building useful digital platforms, technology tools, and online resources.',
+        'Raj Singh Sengar is a B.Sc. Physics graduate and founder of RajPropertyBox, building useful digital platforms, technology tools, and online resources.',
       image: founderPhotoAbsolute,
       email: `mailto:${SITE_CONFIG.email}`,
       url: `${SITE_CONFIG.domain}/about-founder/`,
@@ -33,16 +31,16 @@ export function FounderPage() {
       },
       worksFor: {
         '@type': 'Organization',
-        name: SITE_CONFIG.network,
-        url: SITE_CONFIG.networkUrl,
+        name: SITE_CONFIG.brandName,
+        url: `${SITE_CONFIG.domain}/`,
       },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'ProfilePage',
-      name: 'Raj Singh Sengar – Founder of RajToolBox Network | B.Sc. Physics',
+      name: 'Raj Singh Sengar – Founder of RajPropertyBox | B.Sc. Physics',
       description:
-        'Learn about Raj Singh Sengar, B.Sc. Physics graduate and founder of RajToolBox Network, building useful digital platforms, technology tools and online resources.',
+        'Learn about Raj Singh Sengar, B.Sc. Physics graduate and founder of RajPropertyBox, building useful digital platforms, technology tools and online resources.',
       url: `${SITE_CONFIG.domain}/about-founder/`,
       mainEntity: {
         '@type': 'Person',
@@ -53,8 +51,8 @@ export function FounderPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: SITE_CONFIG.network,
-      url: SITE_CONFIG.networkUrl,
+      name: SITE_CONFIG.brandName,
+      url: `${SITE_CONFIG.domain}/`,
       founder: {
         '@type': 'Person',
         name: SITE_CONFIG.owner,
@@ -86,8 +84,8 @@ export function FounderPage() {
   return (
     <>
       <SEOHead
-        title="Raj Singh Sengar – Founder of RajToolBox Network | B.Sc. Physics"
-        description="Learn about Raj Singh Sengar, B.Sc. Physics graduate and founder of RajToolBox Network, building useful digital platforms, technology tools and online resources."
+        title="Raj Singh Sengar – Founder of RajPropertyBox | B.Sc. Physics"
+        description="Learn about Raj Singh Sengar, B.Sc. Physics graduate and founder of RajPropertyBox, building useful digital platforms, technology tools and online resources."
         canonicalPath="/about-founder/"
         image={founderPhotoAbsolute}
         type="website"
@@ -111,7 +109,7 @@ export function FounderPage() {
                 <div className="rounded-[22px] overflow-hidden bg-[#020817] aspect-[4/5]">
                   <img
                     src={SITE_CONFIG.founderPhoto}
-                    alt="Raj Singh Sengar, B.Sc. Physics graduate and Founder of RajToolBox Network"
+                    alt="Raj Singh Sengar, B.Sc. Physics graduate and Founder of RajPropertyBox"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -135,16 +133,9 @@ export function FounderPage() {
 
               <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 max-w-2xl mx-auto md:mx-0">
                 Raj Singh Sengar holds a <strong>{SITE_CONFIG.founderQualification}</strong> degree
-                and is the founder of the{' '}
-                <a
-                  href={SITE_CONFIG.networkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold text-[#0284C7] dark:text-[#00F5D4] hover:underline"
-                >
-                  {SITE_CONFIG.network}
-                </a>{' '}
-                — a collection of focused digital platforms, calculators, technology tools, and
+                and is the founder of{' '}
+                <strong className="text-[#0284C7] dark:text-[#00F5D4]">{SITE_CONFIG.brandName}</strong>{' '}
+                — focused on building useful digital platforms, calculators, technology tools, and
                 educational resources designed to make everyday tasks simpler and clearer.
               </p>
 
@@ -165,7 +156,7 @@ export function FounderPage() {
                     Role
                   </div>
                   <p className="text-sm font-bold text-[#071B3D] dark:text-white">
-                    Founder, {SITE_CONFIG.network}
+                    {SITE_CONFIG.founderRole}
                   </p>
                 </div>
 
@@ -210,10 +201,10 @@ export function FounderPage() {
               About the Vision
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-200">
-              Through the {SITE_CONFIG.network}, Raj Singh Sengar builds topic-focused web platforms
-              covering practical calculators, digital utilities, and organized reference guides.
-              Each platform emphasizes clear formulas, straightforward navigation, and honest
-              information without unnecessary complexity.
+              Raj Singh Sengar builds topic-focused web resources covering practical calculators,
+              digital utilities, and organized reference guides. The focus emphasizes clear
+              formulas, straightforward navigation, and honest information without unnecessary
+              complexity.
             </p>
           </div>
 
@@ -222,16 +213,12 @@ export function FounderPage() {
               Building {SITE_CONFIG.brandName}
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-200">
-              As part of the {RAJTOOLBOX_NETWORK_SITES.length}-website{' '}
-              {SITE_CONFIG.network}, <strong>{SITE_CONFIG.brandName}</strong> is dedicated to
-              property and real estate calculations—paired with educational guides on buying,
-              selling, land measurement, home loans, rental yield, investment analysis, and legal
-              awareness.
+              <strong>{SITE_CONFIG.brandName}</strong> is dedicated to property and real estate
+              calculations—paired with educational guides on buying, selling, land measurement, home
+              loans, rental yield, investment analysis, and legal awareness.
             </p>
           </div>
         </section>
-
-        <NetworkSection id="founder-network" />
       </div>
     </>
   );

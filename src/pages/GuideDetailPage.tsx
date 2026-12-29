@@ -6,7 +6,6 @@ import { CircularIconBadge } from '../components/CircularIconBadge';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SEOHead } from '../components/SEOHead';
 import { ToolCard } from '../components/ToolCard';
-import { AdsterraBanner300x250, AdsterraNativeBanner } from '../components/ads/AdsterraUnits';
 import {
   getGuideBySlug,
   getGuideCategoryById,
@@ -308,16 +307,6 @@ export function GuideDetailPage() {
             Back to All Property Guides
           </Link>
         </div>
-
-        {/* Lower-page ad slots clear of reading flow and bottom nav */}
-        <section aria-label="Sponsored content" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-8">
-            <AdsterraNativeBanner />
-          </div>
-          <div className="lg:col-span-4 flex justify-center">
-            <AdsterraBanner300x250 />
-          </div>
-        </section>
       </article>
     </>
   );

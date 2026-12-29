@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail, ShieldCheck } from 'lucide-react';
+import { Mail, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { GUIDE_COUNT } from '../data/guidesData';
 import { SITE_CONFIG, TOOL_CATEGORIES } from '../data/siteConfig';
@@ -101,28 +101,6 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-
-            <h3 className="text-xs font-extrabold tracking-[0.09em] uppercase text-[#0284C7] dark:text-[#FFD000] pt-4">
-              Our Network
-            </h3>
-            <ul className="space-y-2.5 text-[13px]">
-              <li>
-                <a
-                  href={SITE_CONFIG.networkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]"
-                >
-                  RajToolBox Network
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <Link to="/#network" className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4]">
-                  Explore All Websites
-                </Link>
-              </li>
-            </ul>
           </div>
 
           {/* Contact */}
@@ -141,24 +119,10 @@ export function Footer() {
                   href={`mailto:${SITE_CONFIG.email}`}
                   className="text-slate-600 dark:text-slate-300 hover:text-[#0284C7] dark:hover:text-[#00F5D4] break-all"
                 >
-                  Email
+                  {SITE_CONFIG.email}
                 </a>
               </li>
             </ul>
-
-            <h3 className="text-xs font-extrabold tracking-[0.09em] uppercase text-[#0284C7] dark:text-[#FFD000] pt-4">
-              Parent Network
-            </h3>
-            <p className="text-[13px]">
-              <a
-                href={SITE_CONFIG.networkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#0284C7] dark:text-[#00F5D4] hover:underline break-all"
-              >
-                https://www.rajtoolbox.com/
-              </a>
-            </p>
           </div>
 
           {/* Legal */}
@@ -188,7 +152,7 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-slate-200/80 dark:border-[#00B8FF]/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
           <p className="font-semibold text-center sm:text-left">
-            © 2026 RajPropertyBox. Part of RajToolBox Network. All Rights Reserved.
+            © 2026 RajPropertyBox. All Rights Reserved.
           </p>
           <p className="text-center sm:text-right">
             No sign-up required • Local browser calculations

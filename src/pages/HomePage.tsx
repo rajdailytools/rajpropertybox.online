@@ -17,10 +17,8 @@ import {
 import { Hero3DVisual } from '../components/Hero3DVisual';
 import { CategoryCarousel } from '../components/CategoryCarousel';
 import { CircularIconBadge } from '../components/CircularIconBadge';
-import { NetworkSection } from '../components/NetworkSection';
 import { ToolCard } from '../components/ToolCard';
 import { SEOHead } from '../components/SEOHead';
-import { AdsterraBanner300x250, AdsterraNativeBanner } from '../components/ads/AdsterraUnits';
 import { COUNTRIES } from '../data/countries';
 import { GUIDE_CATEGORIES, GUIDE_COUNT, PROPERTY_GUIDES } from '../data/guidesData';
 import {
@@ -149,8 +147,8 @@ export function HomePage() {
       description: SITE_CONFIG.description,
       publisher: {
         '@type': 'Organization',
-        name: SITE_CONFIG.network,
-        url: SITE_CONFIG.networkUrl,
+        name: SITE_CONFIG.brandName,
+        url: `${SITE_CONFIG.domain}/`,
         founder: { '@type': 'Person', name: SITE_CONFIG.owner },
       },
       potentialAction: {
@@ -739,19 +737,6 @@ export function HomePage() {
                 </Link>
               );
             })}
-          </div>
-        </section>
-
-        {/* Explore the RajToolBox Network (All 26 Websites) */}
-        <NetworkSection id="network" />
-
-        {/* Lower-page designated ad slots */}
-        <section aria-label="Sponsored content" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2">
-          <div className="lg:col-span-8">
-            <AdsterraNativeBanner />
-          </div>
-          <div className="lg:col-span-4 flex justify-center">
-            <AdsterraBanner300x250 />
           </div>
         </section>
       </div>

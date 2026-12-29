@@ -42,7 +42,7 @@ export function PrivacyPolicyPage() {
     <TrustShell
       title="Privacy Policy"
       seoTitle={`Privacy Policy — ${SITE_CONFIG.brandName}`}
-      description={`Privacy policy explaining how ${SITE_CONFIG.brandName} handles browser-local calculations, preferences, and third-party advertising.`}
+      description={`Privacy policy explaining how ${SITE_CONFIG.brandName} handles browser-local calculations and optional preferences.`}
       canonicalPath="/privacy-policy"
       breadcrumb="Privacy Policy"
     >
@@ -61,12 +61,10 @@ export function PrivacyPolicyPage() {
         theme choice, saved/bookmarked tools, and optional calculator currency preference. You may
         clear these anytime via your browser settings.
       </p>
-      <h2 className="text-lg font-extrabold text-[#071B3D] dark:text-white">3. Advertising &amp; Third-Party Services</h2>
+      <h2 className="text-lg font-extrabold text-[#071B3D] dark:text-white">3. No Third-Party Advertising</h2>
       <p>
-        To keep our {TOOL_COUNT} calculators and {GUIDE_COUNT} educational guides free, this site
-        displays third-party advertisements (including Adsterra, Monetag, and HilltopAds). Those
-        advertising networks may use cookies or device signals according to their own privacy
-        policies to deliver and measure ads.
+        All {TOOL_COUNT} calculators and {GUIDE_COUNT} educational guides on {SITE_CONFIG.brandName}{' '}
+        are provided without third-party display advertisements, pop-unders, or ad tracking scripts.
       </p>
       <h2 className="text-lg font-extrabold text-[#071B3D] dark:text-white">4. Contact</h2>
       <p>
@@ -102,7 +100,7 @@ export function TermsPage() {
       <h2 className="text-lg font-extrabold text-[#071B3D] dark:text-white">Intellectual Property</h2>
       <p>
         Branding, layout, educational copy, and original source assets belong to{' '}
-        {SITE_CONFIG.brandName} ({SITE_CONFIG.owner}, {SITE_CONFIG.network}). You are welcome to
+        {SITE_CONFIG.brandName} ({SITE_CONFIG.owner}). You are welcome to
         copy or download your own calculation results for personal or business planning.
       </p>
     </TrustShell>

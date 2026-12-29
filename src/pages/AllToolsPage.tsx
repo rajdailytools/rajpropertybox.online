@@ -4,7 +4,6 @@ import { Bookmark, Filter, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEOHead } from '../components/SEOHead';
 import { ToolCard } from '../components/ToolCard';
-import { AdsterraBanner160x300, AdsterraBanner300x250 } from '../components/ads/AdsterraUnits';
 import { COUNTRIES } from '../data/countries';
 import { SITE_CONFIG, TOOL_CATEGORIES } from '../data/siteConfig';
 import {
@@ -358,9 +357,9 @@ export function AllToolsPage() {
           )}
         </section>
 
-        {/* Circular 3D Results Grid + Desktop Sidebar Ad */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
-          <div className="xl:col-span-10 space-y-8">
+        {/* Circular 3D Results Grid */}
+        <div className="space-y-8">
+          <div className="space-y-8">
             {filteredTools.length === 0 ? (
               <div className="rounded-3xl rpb-glass border border-[#00B8FF]/30 p-12 text-center space-y-3">
                 <p className="text-lg font-extrabold text-[#071B3D] dark:text-white">
@@ -390,15 +389,7 @@ export function AllToolsPage() {
                 ))}
               </div>
             )}
-
-            <div className="flex justify-center pt-2">
-              <AdsterraBanner300x250 />
-            </div>
           </div>
-
-          <aside className="hidden xl:flex xl:col-span-2 justify-center sticky top-24">
-            <AdsterraBanner160x300 />
-          </aside>
         </div>
       </div>
     </>

@@ -7,11 +7,6 @@ import { FaqAccordion } from '../components/FaqAccordion';
 import { SEOHead } from '../components/SEOHead';
 import { ToolCard } from '../components/ToolCard';
 import { CALCULATOR_REGISTRY } from '../components/calculators';
-import {
-  AdsterraBanner160x300,
-  AdsterraBanner300x250,
-  AdsterraBanner320x50,
-} from '../components/ads/AdsterraUnits';
 import { getCategoryById, NEON_ACCENT_STYLES, SITE_CONFIG } from '../data/siteConfig';
 import { getToolBySlug, PROPERTY_TOOLS } from '../data/toolsData';
 import { useBookmarks } from '../hooks/useBookmarks';
@@ -132,8 +127,8 @@ export function ToolDetailPage({ slug }: ToolDetailPageProps) {
           ]}
         />
 
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-          <div className="xl:col-span-10 space-y-9">
+        <div className="space-y-9">
+          <div className="space-y-9">
             {/* Circular 3D Neon Tool Header */}
             <header className={`rounded-3xl rpb-glass border ${style.border} p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5`}>
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left min-w-0">
@@ -293,14 +288,6 @@ export function ToolDetailPage({ slug }: ToolDetailPageProps) {
               </section>
             )}
 
-            {/* Lower-page designated ad slots — safely clear of calculator inputs and bottom nav */}
-            <div className="flex flex-col items-center gap-4 pt-2">
-              <div className="md:hidden">
-                <AdsterraBanner320x50 />
-              </div>
-              <AdsterraBanner300x250 />
-            </div>
-
             {/* Related Property Tools (circular 3D style) */}
             {relatedTools.length > 0 && (
               <section className="space-y-5 pt-6 border-t border-slate-200/70 dark:border-[#00B8FF]/20">
@@ -321,11 +308,6 @@ export function ToolDetailPage({ slug }: ToolDetailPageProps) {
               </section>
             )}
           </div>
-
-          {/* Desktop Sidebar Adsterra 160x300 */}
-          <aside className="hidden xl:flex xl:col-span-2 justify-center sticky top-24">
-            <AdsterraBanner160x300 />
-          </aside>
         </div>
       </div>
     </>

@@ -4,7 +4,6 @@ import { ArrowRight, BookOpen, Clock, Search, X } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { CircularIconBadge } from '../components/CircularIconBadge';
 import { SEOHead } from '../components/SEOHead';
-import { AdsterraBanner300x250, AdsterraNativeBanner } from '../components/ads/AdsterraUnits';
 import {
   GUIDE_CATEGORIES,
   GUIDE_COUNT,
@@ -289,16 +288,6 @@ export function GuidesPage() {
           duty, registration fees, and land unit definitions vary across jurisdictions and Indian
           states. Always verify official local requirements with government authorities or qualified
           professionals.
-        </section>
-
-        {/* Lower-page ad slots clear of navigation and controls */}
-        <section aria-label="Sponsored content" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-8">
-            <AdsterraNativeBanner />
-          </div>
-          <div className="lg:col-span-4 flex justify-center">
-            <AdsterraBanner300x250 />
-          </div>
         </section>
       </div>
     </>
